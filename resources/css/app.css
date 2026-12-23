@@ -301,13 +301,13 @@ pre code {
 }
 
 .sidebar .identity img {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
     background: #FFFFFF;
     border-radius: var(--radius-md);
-    padding: 4px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(217, 119, 6, 0.4);
+    padding: 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(201, 162, 75, 0.45);
     flex-shrink: 0;
 }
 
@@ -1582,7 +1582,7 @@ table.table .actions .btn:first-child {
 
 .auth-art .brand-lockup .sub {
     font-size: var(--text-xs);
-    color: #94A3B8;
+    color: #CBE5DF;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-top: 2px;
@@ -1604,7 +1604,7 @@ table.table .actions .btn:first-child {
 }
 
 .auth-art .pitch p {
-    color: #CBD5E1;
+    color: #D7EAE5;
     font-size: var(--text-lg);
     line-height: 1.6;
     margin: 0;
@@ -1614,10 +1614,11 @@ table.table .actions .btn:first-child {
     position: relative;
     z-index: 1;
     font-size: var(--text-xs);
-    color: #64748B;
+    color: #B4D4CC;
     display: flex;
     align-items: center;
     gap: 8px;
+    line-height: 1.4;
 }
 
 .auth-panel {

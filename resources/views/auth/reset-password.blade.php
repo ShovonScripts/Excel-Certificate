@@ -50,7 +50,7 @@
                     <div class="field">
                         <label for="password">New password</label>
                         <input id="password" name="password" type="password" class="input"
-                               placeholder="Min. 12 characters"
+                               placeholder="Min. 8 characters"
                                required autofocus autocomplete="new-password">
                     </div>
 

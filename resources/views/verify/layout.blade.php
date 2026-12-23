@@ -94,17 +94,17 @@
             color: inherit;
         }
         .gov-logo-frame {
-            width: 46px;
-            height: 46px;
+            width: 52px;
+            height: 52px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: #FFFFFF;
             border: 1px solid var(--color-gov-border);
             border-radius: var(--radius-md);
-            padding: 4px;
+            padding: 2px;
             flex-shrink: 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 6px rgba(7, 33, 30, 0.08);
         }
         .gov-logo-frame img { width: 100%; height: 100%; object-fit: contain; }
         .gov-brand-text { display: flex; flex-direction: column; }
@@ -347,12 +347,15 @@
         }
 
         @media (max-width: 680px) {
-            .gov-header-inner { padding: 10px 16px; }
-            .gov-brand-title { font-size: 14px; }
-            .gov-brand-subtitle { font-size: 10px; }
+            .gov-header-inner { padding: 10px 14px; flex-wrap: wrap; gap: 10px; }
+            .gov-logo-frame { width: 42px; height: 42px; }
+            .gov-brand-title { font-size: 13.5px; }
+            .gov-brand-subtitle { font-size: 9.5px; }
+            .gov-header-actions { width: 100%; justify-content: flex-end; }
+            .gov-nav-btn { padding: 6px 12px; font-size: 12px; }
             .gov-footer { margin-top: 14px; }
             .gov-footer-notice { grid-template-columns: 17px minmax(0, 1fr); gap: 9px; padding: 11px 12px; font-size: 12px; line-height: 1.5; }
-            .gov-footer-legal { padding: 9px 2px 0; font-size: 11px; line-height: 1.5; }
+            .gov-footer-legal { padding: 12px 2px 0; font-size: 11px; line-height: 1.55; flex-direction: column; align-items: flex-start; gap: 8px; }
             .status-banner { padding: 18px 18px; flex-direction: column; align-items: flex-start; }
             .status-meta { text-align: left; margin-top: 8px; width: 100%; flex-direction: row; flex-wrap: wrap; }
             .card-body { padding: 22px 18px; }
