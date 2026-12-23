@@ -34,19 +34,19 @@
         .revoked-card .card-body { padding: 28px 30px; }
         .revoked-card .cert-ref {
             display: flex; align-items: center; justify-content: space-between; gap: 16px;
-            padding: 14px 18px; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; margin-bottom: 20px;
+            padding: 14px 18px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.35); border-radius: 10px; margin-bottom: 20px;
         }
-        .revoked-card .cert-no-label { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #991B1B; margin-bottom: 2px; }
-        .revoked-card .cert-no { font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: #991B1B; }
+        .revoked-card .cert-no-label { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #FCA5A5; margin-bottom: 2px; }
+        .revoked-card .cert-no { font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: #FCA5A5; }
         .revoked-card .reason-box {
-            padding: 14px 18px; background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #DC2626;
+            padding: 14px 18px; background: #081715; border: 1px solid #1C3E38; border-left: 3px solid #EF4444;
             border-radius: 8px; margin-bottom: 18px;
         }
-        .revoked-card .reason-box strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #991B1B; margin-bottom: 4px; }
-        .revoked-card .reason-box p { margin: 0; font-size: 14px; font-weight: 600; color: #07211E; }
-        .revoked-card .notice-text { font-size: 13.5px; color: #475569; line-height: 1.6; margin: 0; }
+        .revoked-card .reason-box strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #FCA5A5; margin-bottom: 4px; }
+        .revoked-card .reason-box p { margin: 0; font-size: 14px; font-weight: 600; color: #ECFDF8; }
+        .revoked-card .notice-text { font-size: 13.5px; color: #A8C4BC; line-height: 1.6; margin: 0; }
         .revoked-card .actions {
-            margin-top: 22px; padding-top: 18px; border-top: 1px solid #E2E8F0;
+            margin-top: 22px; padding-top: 18px; border-top: 1px solid #1C3E38;
             display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
         }
         .revoked-card .btn {
@@ -57,8 +57,8 @@
         .revoked-card .btn svg { width: 14px; height: 14px; }
         .revoked-card .btn-primary { background: linear-gradient(180deg, #0F766E 0%, #065F46 100%); color: #FFFFFF; }
         .revoked-card .btn-primary:hover { background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%); }
-        .revoked-card .btn-ghost { background: transparent; color: #475569; }
-        .revoked-card .btn-ghost:hover { background: #F1F5F9; color: #07211E; }
+        .revoked-card .btn-ghost { background: transparent; color: #9BB5AF; }
+        .revoked-card .btn-ghost:hover { background: #112A26; color: #ECFDF8; }
     </style>
 @endsection
 

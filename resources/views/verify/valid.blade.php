@@ -77,8 +77,8 @@
             justify-content: space-between;
             gap: 16px;
             padding: 14px 18px;
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: #081715;
+            border: 1px solid #1C3E38;
             border-radius: 10px;
             margin-bottom: 24px;
         }
@@ -89,7 +89,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #64748B;
+            color: #84A79E;
             margin-bottom: 2px;
         }
 
@@ -103,7 +103,7 @@
             font-family: var(--font-mono);
             font-size: 17px;
             font-weight: 800;
-            color: #07211E;
+            color: #ECFDF8;
         }
 
         .valid-card .cert-issued {
@@ -114,7 +114,7 @@
             display: block;
             font-size: 13.5px;
             font-weight: 700;
-            color: #07211E;
+            color: #ECFDF8;
         }
 
         /* Core Credential Grid */
@@ -136,13 +136,13 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #64748B;
+            color: #84A79E;
         }
 
         .valid-card .item dd {
             font-size: 14.5px;
             font-weight: 600;
-            color: #07211E;
+            color: #ECFDF8;
             line-height: 1.45;
         }
 
@@ -159,9 +159,9 @@
         .valid-card .ja-tag {
             font-size: 12.5px;
             font-weight: 600;
-            color: #334155;
-            background: #F1F5F9;
-            border: 1px solid #E2E8F0;
+            color: #CBE5DF;
+            background: #112A26;
+            border: 1px solid #1C3E38;
             border-radius: 6px;
             padding: 1px 8px;
         }
@@ -172,9 +172,9 @@
             padding: 1px 8px;
             font-size: 11px;
             font-weight: 700;
-            color: #065F46;
-            background: #EFF6FF;
-            border: 1px solid #BFDBFE;
+            color: #5EEAD4;
+            background: rgba(20, 184, 166, 0.16);
+            border: 1px solid rgba(45, 212, 191, 0.35);
             border-radius: 4px;
             margin-left: 6px;
         }
@@ -189,8 +189,8 @@
 
         .valid-card .metric-box {
             padding: 14px 16px;
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: #081715;
+            border: 1px solid #1C3E38;
             border-radius: 10px;
             text-align: center;
         }
@@ -200,7 +200,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #64748B;
+            color: #84A79E;
             margin-bottom: 4px;
         }
 
@@ -208,19 +208,19 @@
             font-family: var(--font-mono);
             font-size: 20px;
             font-weight: 800;
-            color: #07211E;
+            color: #ECFDF8;
             line-height: 1.2;
         }
 
         .valid-card .metric-value.is-rate {
-            color: #065F46;
+            color: #34D399;
         }
 
         .valid-card .metric-unit {
             font-family: var(--font-sans);
             font-size: 12px;
             font-weight: 600;
-            color: #64748B;
+            color: #84A79E;
             margin-left: 2px;
         }
 
@@ -231,27 +231,27 @@
             gap: 20px;
             align-items: center;
             padding: 16px 20px;
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: #081715;
+            border: 1px solid #1C3E38;
             border-radius: 10px;
         }
 
         .valid-card .attestation-text {
             font-size: 12px;
-            color: #475569;
+            color: #A8C4BC;
             line-height: 1.6;
         }
 
         .valid-card .attestation-text strong {
-            color: #07211E;
+            color: #ECFDF8;
         }
 
         .valid-card .attestation-meta {
             margin-top: 8px;
             padding-top: 8px;
-            border-top: 1px dashed #CBD5E1;
+            border-top: 1px dashed #1C3E38;
             font-size: 11px;
-            color: #64748B;
+            color: #84A79E;
             display: flex;
             gap: 16px;
             flex-wrap: wrap;
@@ -260,7 +260,7 @@
         .valid-card .attestation-meta code {
             font-family: var(--font-mono);
             font-size: 10.5px;
-            color: #334155;
+            color: #5EEAD4;
         }
 
         .valid-card .seal {
@@ -317,24 +317,24 @@
         }
 
         .valid-card .btn-secondary {
-            background: #FFFFFF;
-            color: #07211E;
-            border-color: #E2E8F0;
+            background: #102824;
+            color: #ECFDF8;
+            border-color: #1C3E38;
         }
 
         .valid-card .btn-secondary:hover {
-            background: #F8FAFC;
-            border-color: #CBD5E1;
+            background: #173832;
+            border-color: #2A5A51;
         }
 
         .valid-card .btn-ghost {
             background: transparent;
-            color: #475569;
+            color: #9BB5AF;
         }
 
         .valid-card .btn-ghost:hover {
-            background: #F1F5F9;
-            color: #07211E;
+            background: #112A26;
+            color: #ECFDF8;
         }
 
         @media (max-width: 680px) {
@@ -496,8 +496,8 @@
                 </div>
             </div>
             <div class="seal" title="Official Seal" aria-label="Official institutional seal">
-                    <svg viewBox="0 0 90 90" width="78" height="78" style="color: #064E3B;">
-                    <circle cx="45" cy="45" r="42" fill="white" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <svg viewBox="0 0 90 90" width="78" height="78" style="color: #D4AF5A;">
+                    <circle cx="45" cy="45" r="42" fill="#0C1F1C" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3"/>
                     <circle cx="45" cy="45" r="37" fill="none" stroke="currentColor" stroke-width="1"/>
                     <circle cx="45" cy="45" r="25" fill="none" stroke="currentColor" stroke-width="0.6"/>
                     <path id="arcTop" d="M 13,45 A 32,32 0 0,1 77,45" fill="none"/>

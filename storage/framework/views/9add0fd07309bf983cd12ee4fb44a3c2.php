@@ -12,11 +12,11 @@
 
         .verify-card {
             overflow: hidden;
-            background: #FFFFFF;
-            border: 1px solid #D5E0DC;
-            border-top: 4px solid #0F766E;
+            background: #0C1F1C;
+            border: 1px solid #1C3E38;
+            border-top: 4px solid #14B8A6;
             border-radius: 20px;
-            box-shadow: 0 20px 44px -16px rgba(7, 33, 30, 0.14), 0 4px 10px -2px rgba(7, 33, 30, 0.05);
+            box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
         }
 
         /* Emerald Academic Hero Band */
@@ -111,7 +111,7 @@
 
         .verify-description {
             margin: 0 0 22px;
-            color: #475569;
+            color: #A8C4BC;
             font-size: 14.5px;
             line-height: 1.65;
         }
@@ -126,7 +126,7 @@
         }
 
         .verify-label {
-            color: #07211E;
+            color: #ECFDF8;
             font-size: 12px;
             font-weight: 800;
             text-transform: uppercase;
@@ -137,9 +137,9 @@
             font-family: var(--font-mono);
             font-size: 11px;
             font-weight: 600;
-            color: #64748B;
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            color: #9BB5AF;
+            background: #081715;
+            border: 1px solid #1C3E38;
             border-radius: 6px;
             padding: 2px 8px;
         }
@@ -152,7 +152,7 @@
             position: absolute;
             top: 50%;
             left: 16px;
-            color: #64748B;
+            color: #7FA39A;
             transform: translateY(-50%);
             pointer-events: none;
             transition: color 0.15s ease;
@@ -163,9 +163,9 @@
             width: 100%;
             min-height: 54px;
             padding: 13px 16px 13px 48px;
-            color: #07211E;
-            background: #F8FAFC;
-            border: 1.5px solid #CBD5E1;
+            color: #ECFDF8;
+            background: #081715;
+            border: 1.5px solid #1C3E38;
             border-radius: 10px;
             font-family: var(--font-mono);
             font-size: 16px;
@@ -175,30 +175,30 @@
         }
 
         .verify-input::placeholder {
-            color: #94A3B8;
+            color: #5C8077;
             font-weight: 500;
             letter-spacing: 0.01em;
         }
 
         .verify-input:hover {
-            border-color: #94A3B8;
-            background: #FFFFFF;
+            border-color: #2A5A51;
+            background: #0A1D1A;
         }
 
         .verify-input:focus {
             outline: none;
-            border-color: #0F766E;
-            background: #FFFFFF;
-            box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+            border-color: #14B8A6;
+            background: #0A1D1A;
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22);
         }
 
         .verify-input-wrap:focus-within svg {
-            color: #0F766E;
+            color: #2DD4BF;
         }
 
         .verify-input.is-invalid {
-            border-color: #DC2626;
-            background: #FEF2F2;
+            border-color: #F87171;
+            background: rgba(239, 68, 68, 0.12);
         }
 
         .verify-error {
@@ -207,10 +207,10 @@
             gap: 10px;
             margin-top: 12px;
             padding: 11px 14px;
-            color: #991B1B;
-            background: #FEF2F2;
-            border: 1px solid #FECACA;
-            border-left: 3px solid #DC2626;
+            color: #FCA5A5;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            border-left: 3px solid #EF4444;
             border-radius: 8px;
             font-size: 13px;
             font-weight: 600;
@@ -268,15 +268,15 @@
         }
 
         .verify-link {
-            color: #334155;
-            background: #FFFFFF;
-            border-color: #E2E8F0;
+            color: #CBE5DF;
+            background: #102824;
+            border-color: #1C3E38;
         }
 
         .verify-link:hover {
-            color: #07211E;
-            background: #F8FAFC;
-            border-color: #CBD5E1;
+            color: #FFFFFF;
+            background: #163630;
+            border-color: #2A5A51;
         }
 
         .verify-button:focus-visible,
@@ -292,20 +292,20 @@
             gap: 14px;
             margin-top: 26px;
             padding-top: 22px;
-            border-top: 1px solid #E2E8F0;
+            border-top: 1px solid #1C3E38;
         }
 
         .verify-pillar {
             padding: 15px;
-            background: #F7FAF9;
-            border: 1px solid #D5E0DC;
+            background: #081715;
+            border: 1px solid #1C3E38;
             border-radius: 12px;
             transition: transform 0.15s ease, border-color 0.15s ease;
         }
 
         .verify-pillar:hover {
             transform: translateY(-2px);
-            border-color: #99C2B8;
+            border-color: #2A5A51;
         }
 
         .verify-pillar-head {
@@ -313,7 +313,7 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 6px;
-            color: #07211E;
+            color: #ECFDF8;
             font-size: 12.5px;
             font-weight: 700;
         }
@@ -321,13 +321,13 @@
         .verify-pillar-head svg {
             width: 15px;
             height: 15px;
-            color: #B48A3E;
+            color: #D4AF5A;
             flex-shrink: 0;
         }
 
         .verify-pillar p {
             margin: 0;
-            color: #64748B;
+            color: #84A79E;
             font-size: 12px;
             line-height: 1.5;
         }

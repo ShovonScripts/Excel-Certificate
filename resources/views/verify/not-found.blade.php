@@ -33,18 +33,18 @@
         }
         .not-found-card .card-body { padding: 28px 30px; }
         .not-found-card .query-box {
-            padding: 14px 18px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px;
-            margin-bottom: 18px; font-size: 13.5px; color: #475569; line-height: 1.6;
+            padding: 14px 18px; background: #081715; border: 1px solid #1C3E38; border-radius: 10px;
+            margin-bottom: 18px; font-size: 13.5px; color: #A8C4BC; line-height: 1.6;
         }
         .not-found-card .query-box code {
-            font-family: var(--font-mono); font-weight: 700; color: #07211E;
-            background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 5px; padding: 2px 7px;
+            font-family: var(--font-mono); font-weight: 700; color: #5EEAD4;
+            background: #112A26; border: 1px solid #1C3E38; border-radius: 5px; padding: 2px 7px;
         }
         .not-found-card .tips {
-            margin: 0 0 4px 18px; color: #64748B; font-size: 13px; line-height: 1.65;
+            margin: 0 0 4px 18px; color: #84A79E; font-size: 13px; line-height: 1.65;
         }
         .not-found-card .actions {
-            margin-top: 22px; padding-top: 18px; border-top: 1px solid #E2E8F0;
+            margin-top: 22px; padding-top: 18px; border-top: 1px solid #1C3E38;
             display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
         }
         .not-found-card .btn {
@@ -55,8 +55,8 @@
         .not-found-card .btn svg { width: 14px; height: 14px; }
         .not-found-card .btn-primary { background: linear-gradient(180deg, #0F766E 0%, #065F46 100%); color: #FFFFFF; }
         .not-found-card .btn-primary:hover { background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%); }
-        .not-found-card .btn-ghost { background: transparent; color: #475569; }
-        .not-found-card .btn-ghost:hover { background: #F1F5F9; color: #07211E; }
+        .not-found-card .btn-ghost { background: transparent; color: #9BB5AF; }
+        .not-found-card .btn-ghost:hover { background: #112A26; color: #ECFDF8; }
     </style>
 @endsection
 

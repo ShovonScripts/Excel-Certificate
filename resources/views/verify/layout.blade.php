@@ -10,33 +10,33 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            color-scheme: light;
+            color-scheme: dark;
             --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
             --font-serif: 'Cinzel', 'Times New Roman', Georgia, serif;
             --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-            --color-gov-navy: #07211E;
-            --color-gov-navy-light: #0F4C44;
-            --color-gov-slate: #314B46;
-            --color-gov-muted: #5B736E;
-            --color-gov-border: #D5E0DC;
-            --color-gov-card: #FFFFFF;
-            --color-gov-bg: #F3F7F5;
+            --color-gov-navy: #ECFDF8;
+            --color-gov-navy-light: #FFFFFF;
+            --color-gov-slate: #B7D2CB;
+            --color-gov-muted: #84A79E;
+            --color-gov-border: #1C3E38;
+            --color-gov-card: #0C1F1C;
+            --color-gov-bg: #061311;
 
-            --color-verified-forest: #064E3B;
-            --color-verified-emerald: #059669;
-            --color-verified-bg: #ECFDF5;
-            --color-verified-border: #A7F3D0;
+            --color-verified-forest: #6EE7B7;
+            --color-verified-emerald: #10B981;
+            --color-verified-bg: rgba(16, 185, 129, 0.16);
+            --color-verified-border: rgba(52, 211, 153, 0.35);
 
-            --color-gold-deep: #8C6826;
-            --color-gold-accent: #B48A3E;
-            --color-gold-bg: #FBF4E4;
-            --color-gold-border: #E8D5A9;
-            
-            --color-revoked-crimson: #991B1B;
-            --color-revoked-bg: #FEF2F2;
-            --color-revoked-border: #FECACA;
+            --color-gold-deep: #F2D897;
+            --color-gold-accent: #D4AF5A;
+            --color-gold-bg: rgba(212, 175, 90, 0.14);
+            --color-gold-border: rgba(212, 175, 90, 0.35);
+
+            --color-revoked-crimson: #FCA5A5;
+            --color-revoked-bg: rgba(239, 68, 68, 0.16);
+            --color-revoked-border: rgba(248, 113, 113, 0.35);
             
             --radius-sm: 6px;
             --radius-md: 10px;
@@ -52,9 +52,9 @@
             font-family: var(--font-sans);
             background-color: var(--color-gov-bg);
             background-image:
-                radial-gradient(circle at 18% 0%, rgba(15, 118, 110, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 4%, rgba(201, 162, 75, 0.09) 0%, transparent 42%),
-                radial-gradient(rgba(7, 33, 30, 0.05) 1px, transparent 1px);
+                radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.14) 0%, transparent 46%),
+                radial-gradient(circle at 85% 4%, rgba(212, 175, 90, 0.11) 0%, transparent 42%),
+                radial-gradient(rgba(236, 253, 248, 0.04) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 24px 24px;
             color: var(--color-gov-navy);
             min-height: 100vh;
@@ -67,12 +67,12 @@
 
         /* ========== Institutional Top Navigation Header ========== */
         .gov-header {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(6, 19, 17, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--color-gov-border);
             border-top: 3px solid var(--color-gold-accent);
-            box-shadow: var(--shadow-subtle);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -122,10 +122,10 @@
             display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; font-size: 13px; font-weight: 600;
             border-radius: var(--radius-sm); text-decoration: none; transition: all 0.15s ease; white-space: nowrap;
         }
-        .gov-nav-btn.btn-outline { color: var(--color-gov-slate); background: #FFFFFF; border: 1px solid var(--color-gov-border); }
-        .gov-nav-btn.btn-outline:hover { background: #F8FAFC; color: var(--color-gov-navy); border-color: #CBD5E1; }
-        .gov-nav-btn.btn-primary { background: var(--color-gov-navy); color: #FFFFFF; border: 1px solid var(--color-gov-navy); }
-        .gov-nav-btn.btn-primary:hover { background: var(--color-gov-navy-light); border-color: var(--color-gov-navy-light); }
+        .gov-nav-btn.btn-outline { color: #CBE5DF; background: #0C1F1C; border: 1px solid var(--color-gov-border); }
+        .gov-nav-btn.btn-outline:hover { background: #13302B; color: #FFFFFF; border-color: #2A5A51; }
+        .gov-nav-btn.btn-primary { background: linear-gradient(180deg, #0F766E 0%, #065F46 100%); color: #FFFFFF; border: 1px solid #14B8A6; }
+        .gov-nav-btn.btn-primary:hover { background: linear-gradient(180deg, #14B8A6 0%, #0F766E 100%); border-color: #2DD4BF; }
 
         /* ========== Main Content Area ========== */
         .gov-main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 32px 18px 48px; width: 100%; }
@@ -199,8 +199,8 @@
         .cert-no-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-gov-muted); }
         .cert-no-row { display: flex; align-items: center; gap: 8px; }
         .cert-no-pill.mono { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--color-gov-navy); letter-spacing: 0.02em; }
-        .btn-copy { background: #fff; border: 1px solid var(--color-gov-border); border-radius: 4px; padding: 2px 7px; font-size: 10.5px; font-weight: 600; color: var(--color-gov-slate); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease; }
-        .btn-copy:hover { border-color: #94A3B8; color: var(--color-gov-navy); }
+        .btn-copy { background: #112A26; border: 1px solid var(--color-gov-border); border-radius: 4px; padding: 2px 7px; font-size: 10.5px; font-weight: 600; color: #CBE5DF; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease; }
+        .btn-copy:hover { border-color: #14B8A6; color: #FFFFFF; }
         .cert-status-row { display: flex; align-items: center; gap: 10px; }
         .badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 9999px; padding: 3px 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
         .badge.active { background: var(--color-verified-bg); color: var(--color-verified-forest); border: 1px solid var(--color-verified-border); }
@@ -326,6 +326,11 @@
             }
             .gov-header, .gov-footer, .actions, .btn-copy, #toast-copied, .gov-nav-btn {
                 display: none !important;
+            }
+            html, body {
+                color-scheme: light !important;
+                background: #FFFFFF !important;
+                color: #07211E !important;
             }
             .gov-main {
                 padding: 0 !important;
