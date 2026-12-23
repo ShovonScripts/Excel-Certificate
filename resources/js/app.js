@@ -1,4 +1,4 @@
-﻿// Application initialization and global utilities
+// Application initialization and global utilities
 
 // ========== Global State ==========
 window.App = {
@@ -465,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     
-    console.log('Eminent Certificate System initialized');
+    console.log('Excel Education Certificate System initialized');
 });
 
 // ========== Export for use in other scripts ==========

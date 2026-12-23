@@ -22,7 +22,7 @@ class InstructorFactory extends Factory
         return [
             'name' => fake()->name(),
             'title' => '担当講師 / Instructor',
-            'email' => 'info@eminentoverseas.uk',
+            'email' => 'info@exceleducation.com.bd',
             'is_active' => true,
         ];
     }

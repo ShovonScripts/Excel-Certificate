@@ -103,7 +103,7 @@
             font-family: var(--font-mono);
             font-size: 17px;
             font-weight: 800;
-            color: #0A192F;
+            color: #07211E;
         }
 
         .valid-card .cert-issued {
@@ -308,12 +308,12 @@
         }
 
         .valid-card .btn-primary {
-            background: #0A192F;
+            background: linear-gradient(180deg, #0F766E 0%, #065F46 100%);
             color: #FFFFFF;
         }
 
         .valid-card .btn-primary:hover {
-            background: #172A45;
+            background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%);
         }
 
         .valid-card .btn-secondary {
@@ -496,13 +496,13 @@
                 </div>
             </div>
             <div class="seal" title="Official Seal" aria-label="Official institutional seal">
-                <svg viewBox="0 0 90 90" width="78" height="78" style="color: #0A192F;">
+                    <svg viewBox="0 0 90 90" width="78" height="78" style="color: #064E3B;">
                     <circle cx="45" cy="45" r="42" fill="white" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3"/>
                     <circle cx="45" cy="45" r="37" fill="none" stroke="currentColor" stroke-width="1"/>
                     <circle cx="45" cy="45" r="25" fill="none" stroke="currentColor" stroke-width="0.6"/>
                     <path id="arcTop" d="M 13,45 A 32,32 0 0,1 77,45" fill="none"/>
                     <path id="arcBot" d="M 77,45 A 32,32 0 0,1 13,45" fill="none"/>
-                    <text font-size="5" font-family="'Cinzel',serif" font-weight="800" fill="currentColor" letter-spacing="0.8"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">EMINENT OVERSEAS</textPath></text>
+                    <text font-size="5" font-family="'Cinzel',serif" font-weight="800" fill="currentColor" letter-spacing="0.8"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">EXCEL EDUCATION</textPath></text>
                     <text font-size="4.5" font-family="'Plus Jakarta Sans',sans-serif" font-weight="700" fill="currentColor" letter-spacing="0.8"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">&middot; VERIFIED &middot;</textPath></text>
                     <text x="45" y="38" font-size="4.5" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" fill="currentColor" text-anchor="middle">REGISTRAR</text>
                     <line x1="28" y1="41" x2="62" y2="41" stroke="currentColor" stroke-width="0.6"/>
@@ -530,7 +530,7 @@
                     <span>Verify Another</span>
                 </a>
             </div>
-            <a href="{{ $school['website'] ?? 'https://eminentoverseas.uk' }}" target="_blank" rel="noopener" class="btn btn-ghost">
+            <a href="{{ $school['website'] ?? 'https://exceleducation.com.bd' }}" target="_blank" rel="noopener" class="btn btn-ghost">
                 <span>Official Website</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>

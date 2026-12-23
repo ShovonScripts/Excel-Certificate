@@ -15,23 +15,23 @@
         .verify-card {
             overflow: hidden;
             background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-top: 3px solid #B45309;
-            border-radius: 16px;
-            box-shadow: 0 12px 32px -8px rgba(10, 25, 47, 0.10), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+            border: 1px solid #D5E0DC;
+            border-top: 4px solid #0F766E;
+            border-radius: 20px;
+            box-shadow: 0 20px 44px -16px rgba(7, 33, 30, 0.14), 0 4px 10px -2px rgba(7, 33, 30, 0.05);
         }
 
-        /* Institutional Navy Hero Band */
+        /* Emerald Academic Hero Band */
         .verify-hero {
             position: relative;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 20px;
-            padding: 28px 34px;
-            background: linear-gradient(135deg, #0A192F 0%, #132847 65%, #172A45 100%);
+            padding: 32px 36px;
+            background: linear-gradient(135deg, #052622 0%, #0A4038 55%, #0F766E 100%);
             color: #FFFFFF;
-            border-bottom: 1px solid #E2E8F0;
+            border-bottom: 2px solid #C9A24B;
         }
 
         .verify-hero-left {
@@ -65,12 +65,13 @@
         }
 
         .verify-hero h1 {
+            font-family: var(--font-display);
             margin: 0;
             color: #FFFFFF;
-            font-size: 22px;
+            font-size: 26px;
             font-weight: 800;
-            letter-spacing: -0.015em;
-            line-height: 1.25;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
         }
 
         .verify-hero p {
@@ -188,13 +189,13 @@
 
         .verify-input:focus {
             outline: none;
-            border-color: #0A192F;
+            border-color: #0F766E;
             background: #FFFFFF;
-            box-shadow: 0 0 0 4px rgba(10, 25, 47, 0.10);
+            box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
         }
 
         .verify-input-wrap:focus-within svg {
-            color: #0A192F;
+            color: #0F766E;
         }
 
         .verify-input.is-invalid {
@@ -252,16 +253,16 @@
 
         .verify-button {
             color: #FFFFFF;
-            background: #0A192F;
-            border-color: #0A192F;
-            box-shadow: 0 4px 12px rgba(10, 25, 47, 0.16);
+            background: linear-gradient(180deg, #0F766E 0%, #065F46 100%);
+            border-color: #065F46;
+            box-shadow: 0 6px 16px rgba(6, 95, 70, 0.24);
         }
 
         .verify-button:hover {
-            background: #172A45;
-            border-color: #172A45;
+            background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%);
+            border-color: #064E3B;
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(10, 25, 47, 0.22);
+            box-shadow: 0 8px 20px rgba(6, 78, 59, 0.30);
         }
 
         .verify-button:active {
@@ -297,10 +298,16 @@
         }
 
         .verify-pillar {
-            padding: 14px;
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 10px;
+            padding: 15px;
+            background: #F7FAF9;
+            border: 1px solid #D5E0DC;
+            border-radius: 12px;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .verify-pillar:hover {
+            transform: translateY(-2px);
+            border-color: #99C2B8;
         }
 
         .verify-pillar-head {
@@ -308,7 +315,7 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 6px;
-            color: #0A192F;
+            color: #07211E;
             font-size: 12.5px;
             font-weight: 700;
         }
@@ -316,7 +323,7 @@
         .verify-pillar-head svg {
             width: 15px;
             height: 15px;
-            color: #B45309;
+            color: #B48A3E;
             flex-shrink: 0;
         }
 
@@ -377,7 +384,7 @@
                     @csrf
                     <div class="verify-label-row">
                         <label class="verify-label" for="certificate_no">Certificate registration number</label>
-                        <span class="verify-format-hint">Format: {{ $school['number_prefix'] ?? 'EOC' }}-YYYY-000001</span>
+                        <span class="verify-format-hint">Format: {{ $school['number_prefix'] ?? 'EET' }}-YYYY-000001</span>
                     </div>
 
                     <div class="verify-input-wrap">
@@ -391,7 +398,7 @@
                             name="certificate_no"
                             type="text"
                             value="{{ old('certificate_no') }}"
-                            placeholder="e.g. {{ $school['number_prefix'] ?? 'EOC' }}-2026-000001"
+                            placeholder="e.g. {{ $school['number_prefix'] ?? 'EET' }}-2026-000001"
                             autocomplete="off"
                             spellcheck="false"
                             autofocus
@@ -417,7 +424,7 @@
                             </svg>
                             <span>Verify certificate</span>
                         </button>
-                        <a class="verify-link" href="{{ $school['website'] ?? config('school.website', 'https://eminentoverseas.uk') }}" target="_blank" rel="noopener noreferrer">
+                        <a class="verify-link" href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer">
                             <span>Visit school website</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>

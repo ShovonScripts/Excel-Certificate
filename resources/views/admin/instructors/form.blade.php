@@ -43,7 +43,7 @@
                     <div class="field">
                         <label for="email">Institutional Email <span class="text-muted">(optional)</span></label>
                         <input id="email" class="input" name="email" type="email"
-                               placeholder="instructor@eminentoverseas.com"
+                               placeholder="instructor@exceleducation.com.bd"
                                value="{{ old('email', $instructor->email) }}">
                         @error('email')<div class="error-text">{{ $message }}</div>@enderror
                     </div>

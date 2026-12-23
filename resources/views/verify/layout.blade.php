@@ -7,31 +7,32 @@
     <title>@yield('title', 'Certificate Verification') — {{ $school['name'] }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             color-scheme: light;
             --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
             --font-serif: 'Cinzel', 'Times New Roman', Georgia, serif;
             --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            
-            --color-gov-navy: #0A192F;
-            --color-gov-navy-light: #172A45;
-            --color-gov-slate: #334155;
-            --color-gov-muted: #64748B;
-            --color-gov-border: #E2E8F0;
+
+            --color-gov-navy: #07211E;
+            --color-gov-navy-light: #0F4C44;
+            --color-gov-slate: #314B46;
+            --color-gov-muted: #5B736E;
+            --color-gov-border: #D5E0DC;
             --color-gov-card: #FFFFFF;
-            --color-gov-bg: #F8FAFC;
-            
+            --color-gov-bg: #F3F7F5;
+
             --color-verified-forest: #064E3B;
             --color-verified-emerald: #059669;
             --color-verified-bg: #ECFDF5;
             --color-verified-border: #A7F3D0;
-            
-            --color-gold-deep: #92400E;
-            --color-gold-accent: #B45309;
-            --color-gold-bg: #FFFBEB;
-            --color-gold-border: #FDE68A;
+
+            --color-gold-deep: #8C6826;
+            --color-gold-accent: #B48A3E;
+            --color-gold-bg: #FBF4E4;
+            --color-gold-border: #E8D5A9;
             
             --color-revoked-crimson: #991B1B;
             --color-revoked-bg: #FEF2F2;
@@ -49,10 +50,12 @@
 
         body {
             font-family: var(--font-sans);
-            background-color: #F1F5F9;
-            background-image: 
-                radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F1F5F9 65%),
-                linear-gradient(to bottom, #FFFFFF 0px, transparent 180px);
+            background-color: var(--color-gov-bg);
+            background-image:
+                radial-gradient(circle at 18% 0%, rgba(15, 118, 110, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 4%, rgba(201, 162, 75, 0.09) 0%, transparent 42%),
+                radial-gradient(rgba(7, 33, 30, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
             color: var(--color-gov-navy);
             min-height: 100vh;
             display: flex;
@@ -64,8 +67,11 @@
 
         /* ========== Institutional Top Navigation Header ========== */
         .gov-header {
-            background: #FFFFFF;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--color-gov-border);
+            border-top: 3px solid var(--color-gold-accent);
             box-shadow: var(--shadow-subtle);
             position: sticky;
             top: 0;
@@ -103,7 +109,8 @@
         .gov-logo-frame img { width: 100%; height: 100%; object-fit: contain; }
         .gov-brand-text { display: flex; flex-direction: column; }
         .gov-brand-title {
-            font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--color-gov-navy); line-height: 1.25;
+            font-family: var(--font-display);
+            font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--color-gov-navy); line-height: 1.2;
         }
         .gov-brand-subtitle {
             font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-gold-accent);
@@ -377,7 +384,7 @@
             </a>
 
             <div class="gov-header-actions">
-                <a href="{{ $school['website'] ?? config('school.website', 'https://eminentoverseas.uk') }}"
+                <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}"
                    target="_blank" rel="noopener noreferrer" class="gov-nav-btn btn-primary" title="Visit the official school website">
                     <span>Visit Website</span>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -408,10 +415,11 @@
         <footer class="gov-footer" style="max-width: 720px; margin-top: 18px;">
             <div class="gov-footer-legal" style="padding: 14px 4px 4px; border-top: 1px solid var(--color-gov-border);">
                 <div>
-                    <strong>{{ $school['name'] }}</strong> &middot; Registrar: <a href="mailto:{{ $school['email'] }}" style="color: var(--color-gov-slate); text-decoration: none; font-weight: 600;">{{ $school['email'] }}</a> &middot; {{ $school['phone'] }}
+                    <strong>{{ $school['name'] }}</strong> &middot; {{ $school['address'] }}<br>
+                    Registrar: <a href="mailto:{{ $school['email'] }}" style="color: var(--color-gov-slate); text-decoration: none; font-weight: 600;">{{ $school['email'] }}</a> &middot; {{ $school['phone'] }}
                 </div>
                 <div class="gov-footer-links">
-                    <a href="{{ $school['website'] ?? 'https://eminentoverseas.uk' }}" target="_blank" rel="noopener noreferrer">Website</a>
+                    <a href="{{ $school['website'] ?? 'https://exceleducation.com.bd' }}" target="_blank" rel="noopener noreferrer">Website</a>
                     <a href="{{ route('verify.form') }}">Verify Another</a>
                 </div>
             </div>

@@ -49,7 +49,7 @@
                     <div class="field">
                         <label for="email">Email address</label>
                         <input id="email" name="email" type="email" class="input" value="{{ old('email') }}"
-                               placeholder="admin@eminentoverseas.com"
+                               placeholder="admin@exceleducation.com.bd"
                                required autofocus autocomplete="username">
                     </div>
 

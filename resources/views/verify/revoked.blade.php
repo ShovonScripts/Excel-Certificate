@@ -55,8 +55,8 @@
             transition: all 0.15s ease; border: 1px solid transparent;
         }
         .revoked-card .btn svg { width: 14px; height: 14px; }
-        .revoked-card .btn-primary { background: #0A192F; color: #FFFFFF; }
-        .revoked-card .btn-primary:hover { background: #172A45; }
+        .revoked-card .btn-primary { background: linear-gradient(180deg, #0F766E 0%, #065F46 100%); color: #FFFFFF; }
+        .revoked-card .btn-primary:hover { background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%); }
         .revoked-card .btn-ghost { background: transparent; color: #475569; }
         .revoked-card .btn-ghost:hover { background: #F1F5F9; color: #0A192F; }
     </style>
@@ -111,7 +111,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <span>Verify Another</span>
             </a>
-            <a href="{{ $school['website'] ?? config('school.website', 'https://eminentoverseas.uk') }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
                 <span>Official Website</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
