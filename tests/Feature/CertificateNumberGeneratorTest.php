@@ -18,16 +18,16 @@ class CertificateNumberGeneratorTest extends TestCase
     {
         $generator = app(CertificateNumberGenerator::class);
 
-        $this->assertSame('EOC-2026-000001', $generator->make(Carbon::parse('2026-01-15')));
+        $this->assertSame('EET-2026-000001', $generator->make(Carbon::parse('2026-01-15')));
 
-        Certificate::factory()->create(['certificate_no' => 'EOC-2026-000001']);
-        $second = Certificate::factory()->create(['certificate_no' => 'EOC-2026-000002']);
+        Certificate::factory()->create(['certificate_no' => 'EET-2026-000001']);
+        $second = Certificate::factory()->create(['certificate_no' => 'EET-2026-000002']);
 
-        $this->assertSame('EOC-2026-000003', $generator->make(Carbon::parse('2026-02-01')));
+        $this->assertSame('EET-2026-000003', $generator->make(Carbon::parse('2026-02-01')));
 
         $second->delete();
 
-        $this->assertSame('EOC-2026-000003', $generator->make(Carbon::parse('2026-03-01')));
-        $this->assertSame('EOC-2027-000001', $generator->make(Carbon::parse('2027-01-01')));
+        $this->assertSame('EET-2026-000003', $generator->make(Carbon::parse('2026-03-01')));
+        $this->assertSame('EET-2027-000001', $generator->make(Carbon::parse('2027-01-01')));
     }
 }

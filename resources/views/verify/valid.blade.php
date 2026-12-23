@@ -114,7 +114,7 @@
             display: block;
             font-size: 13.5px;
             font-weight: 700;
-            color: #0A192F;
+            color: #07211E;
         }
 
         /* Core Credential Grid */
@@ -142,7 +142,7 @@
         .valid-card .item dd {
             font-size: 14.5px;
             font-weight: 600;
-            color: #0A192F;
+            color: #07211E;
             line-height: 1.45;
         }
 
@@ -172,7 +172,7 @@
             padding: 1px 8px;
             font-size: 11px;
             font-weight: 700;
-            color: #1E40AF;
+            color: #065F46;
             background: #EFF6FF;
             border: 1px solid #BFDBFE;
             border-radius: 4px;
@@ -208,7 +208,7 @@
             font-family: var(--font-mono);
             font-size: 20px;
             font-weight: 800;
-            color: #0A192F;
+            color: #07211E;
             line-height: 1.2;
         }
 
@@ -243,7 +243,7 @@
         }
 
         .valid-card .attestation-text strong {
-            color: #0A192F;
+            color: #07211E;
         }
 
         .valid-card .attestation-meta {
@@ -318,7 +318,7 @@
 
         .valid-card .btn-secondary {
             background: #FFFFFF;
-            color: #0A192F;
+            color: #07211E;
             border-color: #E2E8F0;
         }
 
@@ -334,7 +334,7 @@
 
         .valid-card .btn-ghost:hover {
             background: #F1F5F9;
-            color: #0A192F;
+            color: #07211E;
         }
 
         @media (max-width: 680px) {

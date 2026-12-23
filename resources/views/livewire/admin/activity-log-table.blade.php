@@ -60,7 +60,7 @@
                             </td>
                             <td>
                                 @if ($log->model_type)
-                                    <div class="mono" style="font-weight: 600; color: #1E3A8A;">{{ class_basename($log->model_type) }}</div>
+                                    <div class="mono" style="font-weight: 600; color: #064E3B;">{{ class_basename($log->model_type) }}</div>
                                     @if ($log->model_id)
                                         <div class="cell-sub mono">#{{ $log->model_id }}</div>
                                     @endif

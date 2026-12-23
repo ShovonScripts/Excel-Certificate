@@ -43,7 +43,7 @@
             border-radius: 8px; margin-bottom: 18px;
         }
         .revoked-card .reason-box strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #991B1B; margin-bottom: 4px; }
-        .revoked-card .reason-box p { margin: 0; font-size: 14px; font-weight: 600; color: #0A192F; }
+        .revoked-card .reason-box p { margin: 0; font-size: 14px; font-weight: 600; color: #07211E; }
         .revoked-card .notice-text { font-size: 13.5px; color: #475569; line-height: 1.6; margin: 0; }
         .revoked-card .actions {
             margin-top: 22px; padding-top: 18px; border-top: 1px solid #E2E8F0;
@@ -58,7 +58,7 @@
         .revoked-card .btn-primary { background: linear-gradient(180deg, #0F766E 0%, #065F46 100%); color: #FFFFFF; }
         .revoked-card .btn-primary:hover { background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%); }
         .revoked-card .btn-ghost { background: transparent; color: #475569; }
-        .revoked-card .btn-ghost:hover { background: #F1F5F9; color: #0A192F; }
+        .revoked-card .btn-ghost:hover { background: #F1F5F9; color: #07211E; }
     </style>
 @endsection
 

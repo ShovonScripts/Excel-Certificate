@@ -1174,9 +1174,9 @@ table.table .actions .btn:first-child {
 }
 
 .badge-info {
-    background: #EFF6FF;
-    color: #1E40AF;
-    border: 1px solid #BFDBFE;
+    background: #F0FDFA;
+    color: #115E59;
+    border: 1px solid #99F6E4;
 }
 
 .badge-gold {
@@ -1218,9 +1218,9 @@ table.table .actions .btn:first-child {
 }
 
 .alert-info {
-    background: #EFF6FF;
-    border-color: #BFDBFE;
-    color: #1E40AF;
+    background: #F0FDFA;
+    border-color: #99F6E4;
+    color: #115E59;
 }
 
 /* ========== Pagination ========== */

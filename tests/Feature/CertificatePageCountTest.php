@@ -79,12 +79,12 @@ class CertificatePageCountTest extends TestCase
         $inst1 = Instructor::factory()->create([
             'name' => 'Prof. Kenji Takahashi, Ph.D.',
             'title' => 'Chief Academic Director & Lead Japanese Language Instructor',
-            'email' => 'k.takahashi@eminentoverseas.uk',
+            'email' => 'k.takahashi@exceleducation.com.bd',
         ]);
         $inst2 = Instructor::factory()->create([
             'name' => 'Dr. Sayaka Watanabe',
             'title' => 'Senior Lecturer in Japanese Applied Linguistics',
-            'email' => 's.watanabe@eminentoverseas.uk',
+            'email' => 's.watanabe@exceleducation.com.bd',
         ]);
 
         $certificate = Certificate::factory()

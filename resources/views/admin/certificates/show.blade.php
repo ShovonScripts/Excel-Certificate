@@ -76,7 +76,7 @@
                     <dt>Certificate No.</dt>
                     <dd>
                         @if ($certificate->certificate_no)
-                            <span class="mono" style="font-size: 1rem; color: #1E3A8A; font-weight: 700;">{{ $certificate->certificate_no }}</span>
+                            <span class="mono" style="font-size: 1rem; color: #064E3B; font-weight: 700;">{{ $certificate->certificate_no }}</span>
                         @else
                             <span class="text-muted">Not assigned yet (Draft)</span>
                         @endif

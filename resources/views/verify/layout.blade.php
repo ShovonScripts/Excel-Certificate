@@ -227,7 +227,7 @@
         .item dd { font-size: 14px; font-weight: 600; color: var(--color-gov-navy); line-height: 1.4; }
         .name { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--color-gov-navy); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .ja-tag { font-size: 12.5px; font-weight: 600; color: #334155; background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 6px; padding: 2px 8px; display: inline-block; }
-        .level-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 11.5px; font-weight: 700; color: #1E40AF; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 4px; margin-top: 3px; }
+        .level-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 11.5px; font-weight: 700; color: #065F46; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 4px; margin-top: 3px; }
 
         /* Attendance Table */
         .attendance-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.5px; background: #FFFFFF; border: 1px solid var(--color-gov-border); border-radius: var(--radius-sm); overflow: hidden; }
@@ -292,16 +292,16 @@
         .card-body { padding: 28px 30px 32px; position: relative; }
 
         /* Print Header */
-        .print-header { display: flex; align-items: center; gap: 14px; padding-bottom: 8px; border-bottom: 2px solid #0A192F; margin-bottom: 12px; }
+        .print-header { display: flex; align-items: center; gap: 14px; padding-bottom: 8px; border-bottom: 2px solid #07211E; margin-bottom: 12px; }
         .print-logo-wrap { width: 48px; height: 48px; flex-shrink: 0; }
         .print-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
-        .print-header-titles h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 800; color: #0A192F; margin: 0; line-height: 1.15; letter-spacing: 0.02em; }
+        .print-header-titles h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 800; color: #07211E; margin: 0; line-height: 1.15; letter-spacing: 0.02em; }
         .print-subhead { font-size: 10px; font-weight: 800; color: #B45309; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
         .print-meta { font-size: 8.5px; color: #475569; margin-top: 2px; line-height: 1.35; }
 
         /* Print Record */
         .print-record { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 4px; margin-bottom: 14px; font-size: 9.5px; }
-        .rec-no { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; color: #0A192F; }
+        .rec-no { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; color: #07211E; }
         .rec-status { font-weight: 800; color: #065F46; background: #ECFDF5; border: 1px solid #A7F3D0; padding: 2px 8px; border-radius: 3px; font-size: 9px; letter-spacing: 0.03em; }
         .rec-meta { color: #475569; font-size: 8.5px; font-weight: 600; }
 

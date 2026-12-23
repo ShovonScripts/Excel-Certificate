@@ -84,12 +84,12 @@ class VerifyCertificateTest extends TestCase
     public function test_unknown_certificate_number_returns_an_error(): void
     {
         $this->from('/verify')
-            ->post('/verify', ['certificate_no' => 'EOC-2026-999999'])
+            ->post('/verify', ['certificate_no' => 'EET-2026-999999'])
             ->assertRedirect('/verify')
             ->assertSessionHasErrors('certificate_no');
 
         $this->assertDatabaseHas('verification_logs', [
-            'code_tried' => 'EOC-2026-999999',
+            'code_tried' => 'EET-2026-999999',
             'result' => 'not_found',
         ]);
     }

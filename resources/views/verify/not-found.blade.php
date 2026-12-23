@@ -37,7 +37,7 @@
             margin-bottom: 18px; font-size: 13.5px; color: #475569; line-height: 1.6;
         }
         .not-found-card .query-box code {
-            font-family: var(--font-mono); font-weight: 700; color: #0A192F;
+            font-family: var(--font-mono); font-weight: 700; color: #07211E;
             background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 5px; padding: 2px 7px;
         }
         .not-found-card .tips {
@@ -56,7 +56,7 @@
         .not-found-card .btn-primary { background: linear-gradient(180deg, #0F766E 0%, #065F46 100%); color: #FFFFFF; }
         .not-found-card .btn-primary:hover { background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%); }
         .not-found-card .btn-ghost { background: transparent; color: #475569; }
-        .not-found-card .btn-ghost:hover { background: #F1F5F9; color: #0A192F; }
+        .not-found-card .btn-ghost:hover { background: #F1F5F9; color: #07211E; }
     </style>
 @endsection
 

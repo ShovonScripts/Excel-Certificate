@@ -24,7 +24,7 @@ class SettingsAssetUploadTest extends TestCase
             ->assertSee('Certificate Graphical Assets');
 
         $response = $this->put('/admin/settings', [
-            'school_name' => 'Eminent Overseas & Consultants',
+            'school_name' => 'Excel Education & Training Center',
             'school_address' => 'Dhaka, Bangladesh',
             'school_phone' => '+880 1700 000000',
             'school_email' => 'certificates@example.test',
@@ -58,7 +58,7 @@ class SettingsAssetUploadTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => User::ROLE_SUPER_ADMIN]));
 
         $this->put('/admin/settings', [
-            'school_name' => 'Eminent Overseas & Consultants',
+            'school_name' => 'Excel Education & Training Center',
             'school_address' => 'Dhaka, Bangladesh',
             'school_phone' => '+880 1700 000000',
             'school_email' => 'certificates@example.test',
@@ -87,7 +87,7 @@ class SettingsAssetUploadTest extends TestCase
         Settings::set('divider_path', '/storage/images/certificate/custom-divider.png');
 
         $this->put('/admin/settings', [
-            'school_name' => 'Eminent Overseas & Consultants',
+            'school_name' => 'Excel Education & Training Center',
             'school_address' => 'Dhaka, Bangladesh',
             'school_phone' => '+880 1700 000000',
             'school_email' => 'certificates@example.test',

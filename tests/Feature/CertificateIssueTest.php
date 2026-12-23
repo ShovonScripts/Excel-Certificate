@@ -29,7 +29,7 @@ class CertificateIssueTest extends TestCase
         $issued = app(CertificateIssuer::class)->issue($certificate);
 
         $this->assertSame(CertificateStatus::Issued, $issued->status);
-        $this->assertSame('EOC-2026-000001', $issued->certificate_no);
+        $this->assertSame('EET-2026-000001', $issued->certificate_no);
         $this->assertMatchesRegularExpression('/^[0-9A-HJKMNP-TV-Z]{26}$/', $issued->verification_code);
         $this->assertSame(180, $issued->total_class_hours);
         $this->assertSame(180, $issued->total_attendance_hours);

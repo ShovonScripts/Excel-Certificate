@@ -1,4 +1,4 @@
-﻿    <style>
+    <style>
         [hidden] { display: none !important; }
 
         /* ========== Sticky Stepper Navigation ========== */
@@ -167,7 +167,7 @@
             padding: 2px 10px;
             border-radius: var(--radius-full);
             background: #EFF6FF;
-            color: #1E40AF;
+            color: #115E59;
             border: 1px solid #BFDBFE;
             font-size: 0.6875rem;
             font-weight: 700;

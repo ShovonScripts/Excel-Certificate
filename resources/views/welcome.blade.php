@@ -13,7 +13,7 @@
             margin: 0;
             min-height: 100vh;
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+            background: linear-gradient(135deg, #052622 0%, #0F766E 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -73,11 +73,11 @@
             transition: all 0.15s ease;
         }
         .btn-primary {
-            background: #2563EB;
+            background: linear-gradient(180deg, #0F766E 0%, #065F46 100%);
             color: #FFFFFF;
         }
         .btn-primary:hover {
-            background: #1D4ED8;
+            background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%);
             transform: translateY(-1px);
         }
         .btn-secondary {

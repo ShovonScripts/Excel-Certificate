@@ -128,7 +128,7 @@
         }
 
         .verify-label {
-            color: #0A192F;
+            color: #07211E;
             font-size: 12px;
             font-weight: 800;
             text-transform: uppercase;
@@ -165,7 +165,7 @@
             width: 100%;
             min-height: 54px;
             padding: 13px 16px 13px 48px;
-            color: #0A192F;
+            color: #07211E;
             background: #F8FAFC;
             border: 1.5px solid #CBD5E1;
             border-radius: 10px;
@@ -276,7 +276,7 @@
         }
 
         .verify-link:hover {
-            color: #0A192F;
+            color: #07211E;
             background: #F8FAFC;
             border-color: #CBD5E1;
         }

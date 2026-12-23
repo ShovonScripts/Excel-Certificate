@@ -51,7 +51,7 @@
         .page {
             position: relative;
             z-index: 1;
-            padding: 6.5mm 16mm 4.5mm;
+            padding: 5.5mm 16mm 3.5mm;
         }
 
         .draft-overlay {
@@ -164,7 +164,7 @@
 
         /* ===== SECTIONS ===== */
         .section {
-            margin-top: 1.6mm;
+            margin-top: 1.3mm;
             page-break-inside: avoid;
         }
 
@@ -393,7 +393,7 @@
         }
 
         .mail-link {
-            color: #1D4ED8;
+            color: #0F766E;
             text-decoration: underline;
         }
 
@@ -417,8 +417,8 @@
 
         td.footer-center {
             text-align: center;
-            font-size: 7.8pt;
-            line-height: 10.4pt;
+            font-size: 7.2pt;
+            line-height: 9.2pt;
             color: #222222;
         }
 
@@ -457,7 +457,7 @@
         .qr-cert-no {
             font-size: 5.2pt;
             font-weight: bold;
-            color: #0F2656;
+            color: #064E3B;
             white-space: nowrap;
             line-height: 6.5pt;
         }

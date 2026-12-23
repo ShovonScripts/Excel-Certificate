@@ -17,7 +17,7 @@ class BackupCommandTest extends TestCase
     {
         Storage::fake('local');
 
-        $database = tempnam(sys_get_temp_dir(), 'eminent-sqlite-');
+        $database = tempnam(sys_get_temp_dir(), 'excel-sqlite-');
         file_put_contents($database, 'sqlite-test-content');
 
         $backupDirectory = storage_path('app/backups-test');
@@ -50,9 +50,9 @@ class BackupCommandTest extends TestCase
     public function test_a_backup_includes_certificate_pdfs_from_the_local_disk(): void
     {
         Storage::fake('local');
-        Storage::disk('local')->put('certificates/EOC-TEST-0001.pdf', '%PDF-test-bytes');
+        Storage::disk('local')->put('certificates/EET-TEST-0001.pdf', '%PDF-test-bytes');
 
-        $database = tempnam(sys_get_temp_dir(), 'eminent-sqlite-');
+        $database = tempnam(sys_get_temp_dir(), 'excel-sqlite-');
         file_put_contents($database, 'sqlite-test-content');
 
         $backupDirectory = storage_path('app/backups-test');
@@ -70,7 +70,7 @@ class BackupCommandTest extends TestCase
             $zip = new ZipArchive;
             $this->assertTrue($zip->open($path));
 
-            $this->assertSame('%PDF-test-bytes', $zip->getFromName('certificates/EOC-TEST-0001.pdf'));
+            $this->assertSame('%PDF-test-bytes', $zip->getFromName('certificates/EET-TEST-0001.pdf'));
 
             $zip->close();
         } finally {
@@ -83,7 +83,7 @@ class BackupCommandTest extends TestCase
     {
         Storage::fake('local');
 
-        $database = tempnam(sys_get_temp_dir(), 'eminent-sqlite-');
+        $database = tempnam(sys_get_temp_dir(), 'excel-sqlite-');
         file_put_contents($database, 'sqlite-test-content');
         $backupDirectory = storage_path('app/backups-test');
 

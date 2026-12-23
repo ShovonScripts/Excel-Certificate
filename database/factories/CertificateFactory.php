@@ -50,7 +50,7 @@ class CertificateFactory extends Factory
         return $this->afterMaking(function (Certificate $certificate): void {
             if (blank($certificate->certificate_no)) {
                 $year = $certificate->issued_on?->year ?? now()->year;
-                $certificate->certificate_no = sprintf('EOC-%d-%06d', $year, fake()->unique()->numberBetween(1, 999999));
+                $certificate->certificate_no = sprintf('EET-%d-%06d', $year, fake()->unique()->numberBetween(1, 999999));
             }
 
             if (blank($certificate->verification_code)) {
