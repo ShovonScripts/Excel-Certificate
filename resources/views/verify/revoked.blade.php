@@ -1,121 +1,144 @@
 @extends('verify.layout')
 
-@section('title', 'Certificate Revoked — ' . $certificate->certificate_no)
+@section('title', 'REVOKED — ' . $certificate->certificate_no)
 
 @section('styles')
     <style>
-        .revoked-card {
-            max-width: 720px;
+        .doc-frame {
+            border: 1.5px dashed #000000;
+            background: #FFFFFF;
+            max-width: 780px;
             margin: 0 auto;
-            border-top: 3px solid #DC2626;
         }
-        .revoked-card .status-banner {
-            background: linear-gradient(135deg, #7F1D1D 0%, #991B1B 65%, #B91C1C 100%);
-            color: #FFFFFF;
-            padding: 24px 30px;
+
+        .doc-strip-revoked {
+            padding: 18px 32px;
+            background: repeating-linear-gradient(-45deg, #FFFFFF, #FFFFFF 10px, #EFEFEF 10px, #EFEFEF 20px);
+            border-bottom: 1.5px solid #000000;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
+            flex-wrap: wrap;
         }
-        .revoked-card .status-left { display: flex; align-items: center; gap: 14px; }
-        .revoked-card .status-icon {
-            width: 44px; height: 44px; border-radius: 50%;
-            background: rgba(255, 255, 255, 0.16); border: 1.5px solid rgba(255, 255, 255, 0.35);
-            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+
+        .revoked-badge {
+            background: #000000;
+            color: #FFFFFF;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 6px 12px;
         }
-        .revoked-card .status-banner h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 3px; }
-        .revoked-card .status-banner p { font-size: 13px; opacity: 0.9; margin: 0; }
-        .revoked-card .status-pill {
-            display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
-            font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+
+        .doc-body {
+            padding: 40px 32px;
         }
-        .revoked-card .card-body { padding: 28px 30px; }
-        .revoked-card .cert-ref {
-            display: flex; align-items: center; justify-content: space-between; gap: 16px;
-            padding: 14px 18px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.35); border-radius: 10px; margin-bottom: 20px;
+
+        .doc-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #000000;
+            margin-bottom: 12px;
+            line-height: 1.05;
         }
-        .revoked-card .cert-no-label { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #FCA5A5; margin-bottom: 2px; }
-        .revoked-card .cert-no { font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: #FCA5A5; }
-        .revoked-card .reason-box {
-            padding: 14px 18px; background: #081715; border: 1px solid #1C3E38; border-left: 3px solid #EF4444;
-            border-radius: 8px; margin-bottom: 18px;
+
+        .doc-lead {
+            font-size: 14px;
+            color: var(--ink-2);
+            margin-bottom: 28px;
+            line-height: 1.65;
         }
-        .revoked-card .reason-box strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #FCA5A5; margin-bottom: 4px; }
-        .revoked-card .reason-box p { margin: 0; font-size: 14px; font-weight: 600; color: #ECFDF8; }
-        .revoked-card .notice-text { font-size: 13.5px; color: #A8C4BC; line-height: 1.6; margin: 0; }
-        .revoked-card .actions {
-            margin-top: 22px; padding-top: 18px; border-top: 1px solid #1C3E38;
-            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+
+        .doc-table {
+            border-top: 1px solid var(--line);
+            margin-bottom: 24px;
         }
-        .revoked-card .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px;
-            font-size: 13px; font-weight: 700; border-radius: 8px; text-decoration: none; cursor: pointer;
-            transition: all 0.15s ease; border: 1px solid transparent;
+
+        .doc-row {
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr);
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line);
+            font-family: var(--font-mono);
+            font-size: 13px;
         }
-        .revoked-card .btn svg { width: 14px; height: 14px; }
-        .revoked-card .btn-primary { background: linear-gradient(180deg, #0F766E 0%, #065F46 100%); color: #FFFFFF; }
-        .revoked-card .btn-primary:hover { background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%); }
-        .revoked-card .btn-ghost { background: transparent; color: #9BB5AF; }
-        .revoked-card .btn-ghost:hover { background: #112A26; color: #ECFDF8; }
+
+        .doc-row-key {
+            color: var(--ink-3);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .doc-row-val {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .doc-actions {
+            padding: 20px 32px;
+            border-top: 1px solid var(--line);
+            background: #F7F7F7;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 680px) {
+            .doc-strip-revoked, .doc-body, .doc-actions { padding: 20px; }
+            .doc-row { grid-template-columns: 1fr; gap: 4px; }
+            .bw-btn { width: 100%; }
+        }
     </style>
 @endsection
 
 @section('content')
-<div class="credential-card revoked-card">
-    <div class="status-banner">
-        <div class="status-left">
-            <div class="status-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <line x1="15" y1="9" x2="9" y2="15"/>
-                    <line x1="9" y1="9" x2="15" y2="15"/>
-                </svg>
-            </div>
-            <div>
-                <h1>Certificate Revoked</h1>
-                <p>This credential has been invalidated by {{ $school['name'] }}.</p>
-            </div>
-        </div>
-        <span class="status-pill">Revoked &middot; 失効</span>
+<article class="doc-frame">
+    <div class="doc-strip-revoked">
+        <span class="revoked-badge">&#9633; Revoked // 失効</span>
+        <span style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); letter-spacing: 0.1em; text-transform: uppercase;">
+            Invalidated Credential
+        </span>
     </div>
 
-    <div class="card-body">
-        <div class="cert-ref">
-            <div>
-                <span class="cert-no-label">Certificate No.</span>
-                <span class="cert-no">{{ $certificate->certificate_no }}</span>
+    <div class="doc-body">
+        <h1 class="doc-title">Certificate Revoked.</h1>
+        <p class="doc-lead">
+            This credential has been formally invalidated by {{ $school['name'] }}. Student details and academic records are withheld for revoked entries.
+        </p>
+
+        <div class="doc-table">
+            <div class="doc-row">
+                <div class="doc-row-key">Serial No.</div>
+                <div class="doc-row-val">{{ $certificate->certificate_no }}</div>
             </div>
             @if ($certificate->revoked_at)
-                <div style="text-align: right;">
-                    <span class="cert-no-label">Revoked Date</span>
-                    <span style="font-size: 13.5px; font-weight: 700; color: #991B1B;">{{ $certificate->revoked_at->format('Y-m-d') }}</span>
+                <div class="doc-row">
+                    <div class="doc-row-key">Revoked Date</div>
+                    <div class="doc-row-val">{{ $certificate->revoked_at->format('Y-m-d') }}</div>
+                </div>
+            @endif
+            @if ($certificate->revoke_reason)
+                <div class="doc-row">
+                    <div class="doc-row-key">Reason</div>
+                    <div class="doc-row-val">{{ $certificate->revoke_reason }}</div>
                 </div>
             @endif
         </div>
-
-        @if ($certificate->revoke_reason)
-            <div class="reason-box">
-                <strong>Revocation Reason</strong>
-                <p>{{ $certificate->revoke_reason }}</p>
-            </div>
-        @endif
-
-        <p class="notice-text">
-            Personal student details and academic records are withheld for revoked certificates. For formal clarification, please contact the Registrar.
-        </p>
-
-        <div class="actions">
-            <a href="{{ route('verify.form') }}" class="btn btn-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <span>Verify Another</span>
-            </a>
-            <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                <span>Official Website</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-        </div>
     </div>
-</div>
+
+    <div class="doc-actions">
+        <a href="{{ route('verify.form') }}" class="bw-btn bw-btn-solid">New Lookup</a>
+        <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer" class="bw-btn">
+            Official Site &nearr;
+        </a>
+    </div>
+</article>
 @endsection

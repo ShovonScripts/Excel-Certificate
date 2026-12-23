@@ -3,103 +3,117 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('school.name') }} &middot; Certificate Portal</title>
+    <title>{{ config('school.name') }} — Credential Registry</title>
     <meta http-equiv="refresh" content="0; url={{ route('verify.form') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            margin: 0;
             min-height: 100vh;
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            background: linear-gradient(135deg, #052622 0%, #0F766E 100%);
+            background: #FFFFFF;
+            color: #000000;
+            font-family: 'Space Grotesk', sans-serif;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #FFFFFF;
-            padding: 20px;
+            padding: 24px;
         }
-        .portal-card {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 24px;
-            padding: 40px;
-            max-width: 480px;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
-        }
-        .brand-badge {
-            width: 72px;
-            height: 72px;
+        .portal {
+            width: 100%;
+            max-width: 520px;
+            border: 1.5px solid #000000;
             background: #FFFFFF;
-            border-radius: 20px;
-            padding: 10px;
-            margin: 0 auto 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
-        .brand-badge img {
+        .portal-top {
+            padding: 14px 24px;
+            border-bottom: 1px solid #E0E0E0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #666666;
+            display: flex;
+            justify-content: space-between;
+        }
+        .portal-body {
+            padding: 40px 32px;
+        }
+        .logo {
+            width: 64px;
+            height: 64px;
+            background: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+        .logo img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
         h1 {
-            font-size: 22px;
-            font-weight: 800;
-            margin: 0 0 8px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 10px;
         }
         p {
-            color: #94A3B8;
-            font-size: 14px;
-            margin: 0 0 24px;
-            line-height: 1.5;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: #525252;
+            line-height: 1.6;
+            margin-bottom: 28px;
         }
         .actions {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: 1px solid #000000;
         }
         .btn {
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 12px 20px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 14px;
+            padding: 16px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
             text-decoration: none;
-            transition: all 0.15s ease;
+            transition: background 0.15s ease, color 0.15s ease;
         }
-        .btn-primary {
-            background: linear-gradient(180deg, #0F766E 0%, #065F46 100%);
+        .btn-solid {
+            background: #000000;
             color: #FFFFFF;
         }
-        .btn-primary:hover {
-            background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%);
-            transform: translateY(-1px);
+        .btn-solid:hover { background: #262626; }
+        .btn-ghost {
+            background: #FFFFFF;
+            color: #000000;
+            border-left: 1px solid #000000;
         }
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.18);
-        }
+        .btn-ghost:hover { background: #F0F0F0; }
     </style>
 </head>
 <body>
-    <div class="portal-card">
-        <div class="brand-badge">
-            <img src="{{ asset($schoolConfig['images']['logo']) }}" alt="{{ $schoolConfig['name'] }}">
+    <div class="portal">
+        <div class="portal-top">
+            <span>Public Registry</span>
+            <span>EET // INDEX</span>
         </div>
-        <h1>{{ $schoolConfig['name'] }}</h1>
-        <p>Official Bilingual Certificate Issuing & Public Verification Portal</p>
+        <div class="portal-body">
+            <div class="logo">
+                <img src="{{ asset($schoolConfig['images']['logo']) }}" alt="{{ $schoolConfig['name'] }}">
+            </div>
+            <h1>{{ $schoolConfig['name'] }}</h1>
+            <p>Bilingual Japanese course certification &amp; public verification index.</p>
+        </div>
         <div class="actions">
-            <a href="{{ route('verify.form') }}" class="btn btn-primary">Open Verification Service &rarr;</a>
-            <a href="{{ route('login') }}" class="btn btn-secondary">Staff Sign In</a>
+            <a href="{{ route('verify.form') }}" class="btn btn-solid">Verify &rarr;</a>
+            <a href="{{ route('login') }}" class="btn btn-ghost">Staff Login</a>
         </div>
     </div>
 </body>

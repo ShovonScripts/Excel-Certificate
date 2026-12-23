@@ -18,6 +18,6 @@ class ExampleTest extends TestCase
 
     public function test_the_verify_form_is_public(): void
     {
-        $this->get('/verify')->assertOk()->assertSee('Verify a certificate');
+        $this->get('/verify')->assertOk()->assertSee('Certificate Verification');
     }
 }

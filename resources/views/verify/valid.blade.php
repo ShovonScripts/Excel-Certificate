@@ -1,540 +1,363 @@
 @extends('verify.layout')
 
-@section('title', 'Certificate Verified — ' . $certificate->certificate_no)
+@section('title', 'VERIFIED — ' . $certificate->certificate_no)
 
 @section('styles')
     <style>
-        .valid-card {
-            max-width: 720px;
-            margin: 0 auto;
-            border-top: 3px solid #059669;
+        .doc-frame {
+            border: 1.5px solid #000000;
+            background: #FFFFFF;
         }
 
-        .valid-card .status-banner {
-            background: linear-gradient(135deg, #064E3B 0%, #065F46 65%, #047857 100%);
+        .doc-strip {
+            background: #000000;
             color: #FFFFFF;
-            padding: 24px 30px;
+            padding: 16px 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-        }
-
-        .valid-card .status-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .valid-card .status-check {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.16);
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .valid-card .status-banner h1 {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: -0.015em;
-            margin: 0 0 3px;
-        }
-
-        .valid-card .status-banner p {
-            font-size: 13px;
-            opacity: 0.9;
-            margin: 0;
-        }
-
-        .valid-card .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .valid-card .card-body {
-            padding: 28px 30px;
-        }
-
-        /* Certificate Reference Strip */
-        .valid-card .cert-ref {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 14px 18px;
-            background: #081715;
-            border: 1px solid #1C3E38;
-            border-radius: 10px;
-            margin-bottom: 24px;
-        }
-
-        .valid-card .cert-no-label {
-            display: block;
-            font-size: 10.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #84A79E;
-            margin-bottom: 2px;
-        }
-
-        .valid-card .cert-no-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .valid-card .cert-no {
-            font-family: var(--font-mono);
-            font-size: 17px;
-            font-weight: 800;
-            color: #ECFDF8;
-        }
-
-        .valid-card .cert-issued {
-            text-align: right;
-        }
-
-        .valid-card .cert-issued time {
-            display: block;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #ECFDF8;
-        }
-
-        /* Core Credential Grid */
-        .valid-card .info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px 24px;
-            margin-bottom: 24px;
-        }
-
-        .valid-card .item {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .valid-card .item dt {
-            font-size: 10.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #84A79E;
-        }
-
-        .valid-card .item dd {
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #ECFDF8;
-            line-height: 1.45;
-        }
-
-        .valid-card .student-name {
-            font-size: 17px;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-            display: flex;
-            align-items: center;
-            gap: 8px;
             flex-wrap: wrap;
         }
 
-        .valid-card .ja-tag {
-            font-size: 12.5px;
-            font-weight: 600;
-            color: #CBE5DF;
-            background: #112A26;
-            border: 1px solid #1C3E38;
-            border-radius: 6px;
-            padding: 1px 8px;
-        }
-
-        .valid-card .level-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 1px 8px;
-            font-size: 11px;
+        .doc-strip-title {
+            font-family: var(--font-mono);
+            font-size: 12px;
             font-weight: 700;
-            color: #5EEAD4;
-            background: rgba(20, 184, 166, 0.16);
-            border: 1px solid rgba(45, 212, 191, 0.35);
-            border-radius: 4px;
-            margin-left: 6px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        /* Compact 3-Metric Attendance Strip */
-        .valid-card .metrics-strip {
+        .doc-strip-meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .doc-masthead {
+            padding: 36px 32px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .doc-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+            margin-bottom: 8px;
+        }
+
+        .doc-serial {
+            font-family: var(--font-mono);
+            font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #000000;
+            line-height: 1.05;
+        }
+
+        .doc-issued-box {
+            text-align: right;
+            font-family: var(--font-mono);
+        }
+
+        .doc-issued-date {
+            font-size: 16px;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        /* Ledger Rows */
+        .doc-ledger {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .doc-cell {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+        }
+
+        .doc-cell:nth-child(even) {
+            border-right: 0;
+        }
+
+        .doc-val {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            color: #000000;
+            line-height: 1.35;
+        }
+
+        .doc-sub {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--ink-2);
+            margin-top: 6px;
+            display: inline-block;
+            border: 1px solid var(--line-strong);
+            padding: 2px 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        /* 3-Column Metrics Bar */
+        .doc-metrics {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-            margin-bottom: 22px;
+            border-bottom: 1px solid var(--line);
+            background: #F7F7F7;
         }
 
-        .valid-card .metric-box {
-            padding: 14px 16px;
-            background: #081715;
-            border: 1px solid #1C3E38;
-            border-radius: 10px;
+        .doc-metric {
+            padding: 26px 32px;
+            border-right: 1px solid var(--line);
+        }
+
+        .doc-metric:last-child {
+            border-right: 0;
+        }
+
+        .doc-metric-num {
+            font-family: var(--font-mono);
+            font-size: 32px;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.1;
+            margin-top: 6px;
+        }
+
+        .doc-metric-unit {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink-3);
+            margin-left: 4px;
+        }
+
+        /* Attestation Block */
+        .doc-attest {
+            padding: 26px 32px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .doc-attest-copy {
+            font-size: 13px;
+            color: var(--ink-2);
+            max-width: 580px;
+            line-height: 1.65;
+        }
+
+        .doc-attest-copy strong {
+            color: #000000;
+        }
+
+        .doc-attest-meta {
+            margin-top: 10px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--ink-3);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .bw-stamp {
+            border: 2px solid #000000;
+            padding: 12px 18px;
+            font-family: var(--font-mono);
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .bw-stamp-top {
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            color: var(--ink-2);
+            text-transform: uppercase;
+        }
+
+        .bw-stamp-main {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: #000000;
+            margin: 3px 0;
+            text-transform: uppercase;
+        }
+
+        .bw-stamp-bot {
+            font-size: 9px;
+            letter-spacing: 0.16em;
+            color: var(--ink-3);
+            text-transform: uppercase;
+        }
+
+        /* Action Bar */
+        .doc-actions {
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #F7F7F7;
+        }
+
+        .doc-actions-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .print-note {
+            padding: 16px 32px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            border-top: 1px solid #000000;
             text-align: center;
         }
 
-        .valid-card .metric-label {
-            font-size: 10.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #84A79E;
-            margin-bottom: 4px;
-        }
-
-        .valid-card .metric-value {
-            font-family: var(--font-mono);
-            font-size: 20px;
-            font-weight: 800;
-            color: #ECFDF8;
-            line-height: 1.2;
-        }
-
-        .valid-card .metric-value.is-rate {
-            color: #34D399;
-        }
-
-        .valid-card .metric-unit {
-            font-family: var(--font-sans);
-            font-size: 12px;
-            font-weight: 600;
-            color: #84A79E;
-            margin-left: 2px;
-        }
-
-        /* Attestation + Seal */
-        .valid-card .attestation {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 20px;
-            align-items: center;
-            padding: 16px 20px;
-            background: #081715;
-            border: 1px solid #1C3E38;
-            border-radius: 10px;
-        }
-
-        .valid-card .attestation-text {
-            font-size: 12px;
-            color: #A8C4BC;
-            line-height: 1.6;
-        }
-
-        .valid-card .attestation-text strong {
-            color: #ECFDF8;
-        }
-
-        .valid-card .attestation-meta {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed #1C3E38;
-            font-size: 11px;
-            color: #84A79E;
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .valid-card .attestation-meta code {
-            font-family: var(--font-mono);
-            font-size: 10.5px;
-            color: #5EEAD4;
-        }
-
-        .valid-card .seal {
-            width: 78px;
-            height: 78px;
-            flex-shrink: 0;
-        }
-
-        /* Actions */
-        .valid-card .actions {
-            margin-top: 22px;
-            padding-top: 18px;
-            border-top: 1px solid #E2E8F0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .valid-card .actions-left {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .valid-card .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 18px;
-            font-size: 13px;
-            font-weight: 700;
-            border-radius: 8px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            border: 1px solid transparent;
-        }
-
-        .valid-card .btn svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .valid-card .btn-primary {
-            background: linear-gradient(180deg, #0F766E 0%, #065F46 100%);
-            color: #FFFFFF;
-        }
-
-        .valid-card .btn-primary:hover {
-            background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%);
-        }
-
-        .valid-card .btn-secondary {
-            background: #102824;
-            color: #ECFDF8;
-            border-color: #1C3E38;
-        }
-
-        .valid-card .btn-secondary:hover {
-            background: #173832;
-            border-color: #2A5A51;
-        }
-
-        .valid-card .btn-ghost {
-            background: transparent;
-            color: #9BB5AF;
-        }
-
-        .valid-card .btn-ghost:hover {
-            background: #112A26;
-            color: #ECFDF8;
-        }
-
-        @media (max-width: 680px) {
-            .valid-card .status-banner {
-                flex-direction: column;
-                align-items: flex-start;
+        @media (max-width: 760px) {
+            .doc-strip, .doc-masthead, .doc-cell, .doc-metric, .doc-attest, .doc-actions {
                 padding: 20px;
             }
-            .valid-card .card-body {
-                padding: 20px;
-            }
-            .valid-card .cert-ref {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .valid-card .cert-issued {
+            .doc-issued-box {
                 text-align: left;
             }
-            .valid-card .info-grid {
+            .doc-ledger, .doc-metrics {
                 grid-template-columns: 1fr;
             }
-            .valid-card .metrics-strip {
-                grid-template-columns: 1fr;
+            .doc-cell, .doc-metric {
+                border-right: 0;
             }
-            .valid-card .attestation {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .valid-card .seal {
-                margin: 0 auto;
-            }
-            .valid-card .actions,
-            .valid-card .actions-left {
-                flex-direction: column;
-                align-items: stretch;
-                width: 100%;
-            }
-            .valid-card .btn {
+            .doc-actions, .doc-actions-group, .bw-btn {
                 width: 100%;
             }
         }
 
         @media print {
-            .valid-card {
-                max-width: 100% !important;
-                border: 1px solid #CBD5E1 !important;
-                border-top: 3px solid #059669 !important;
-                border-radius: 12px !important;
-                box-shadow: none !important;
-            }
-            .valid-card .card-body {
-                padding: 24px 28px !important;
-            }
-            .valid-card .print-footer-note {
-                display: block !important;
-                margin-top: 18px;
-                padding-top: 12px;
-                border-top: 1px solid #E2E8F0;
-                font-size: 11px;
-                color: #64748B;
-                text-align: center;
-            }
+            .doc-frame { border: 1px solid #000000 !important; background: #FFFFFF !important; }
+            .doc-strip { background: #000000 !important; color: #FFFFFF !important; }
+            .doc-serial, .doc-issued-date, .doc-val, .doc-metric-num, .bw-stamp-main, .doc-attest-copy strong { color: #000000 !important; }
+            .doc-metrics, .doc-actions { background: #FFFFFF !important; }
+            .bw-stamp { border-color: #000000 !important; }
         }
     </style>
 @endsection
 
 @section('content')
-<div class="credential-card valid-card">
-    <!-- Status Banner -->
-    <div class="status-banner">
-        <div class="status-left">
-            <div class="status-check" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                    <polyline points="22 4 12 14.01 9 11.01"/>
-                </svg>
-            </div>
-            <div>
-                <h1>Certificate Verified</h1>
-                <p>Authentic Japanese language study credential registered with {{ $school['name'] }}.</p>
-            </div>
+<article class="doc-frame">
+    <div class="doc-strip">
+        <div class="doc-strip-title">
+            <span>&#9632;</span>
+            <span>Certificate Verified &mdash; Active Record (有効)</span>
         </div>
-        <span class="status-pill">Active &middot; 有効</span>
+        <div class="doc-strip-meta">Status: Authentic</div>
     </div>
 
-    <div class="card-body">
-        <!-- Certificate Reference -->
-        <div class="cert-ref">
-            <div>
-                <span class="cert-no-label">Certificate No. (証明書番号)</span>
-                <div class="cert-no-row">
-                    <span class="cert-no">{{ $certificate->certificate_no }}</span>
-                    <button type="button" class="btn-copy" onclick="copyText('{{ $certificate->certificate_no }}', 'Certificate No.')" title="Copy certificate number">
-                        Copy
-                    </button>
-                </div>
-            </div>
-            <div class="cert-issued">
-                <span class="cert-no-label">Issued Date</span>
-                <time>{{ $certificate->issued_on?->format('Y-m-d') ?? '—' }}</time>
+    <div class="doc-masthead">
+        <div>
+            <div class="doc-label">Serial Registration No. / 証明書番号</div>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span class="doc-serial">{{ $certificate->certificate_no }}</span>
+                <button type="button" class="bw-copy-btn" onclick="copyText('{{ $certificate->certificate_no }}', 'Serial')">Copy</button>
             </div>
         </div>
-
-        <!-- Essential Credential Summary -->
-        <dl class="info-grid">
-            <div class="item">
-                <dt>Student Name (氏名)</dt>
-                <dd class="student-name">
-                    <span>{{ $certificate->student_name_en }}</span>
-                    @if ($certificate->student_name_ja)
-                        <span class="ja-tag">{{ $certificate->student_name_ja }}</span>
-                    @endif
-                </dd>
-            </div>
-
-            <div class="item">
-                <dt>Course (受講コース)</dt>
-                <dd>
-                    <span>{{ $certificate->course->name_en }}</span>
-                    <span class="level-badge">{{ $certificate->course->level_code }}</span>
-                </dd>
-            </div>
-
-            <div class="item">
-                <dt>Study Period (就学期間)</dt>
-                <dd>{{ $certificate->study_start?->format('Y-m-d') }} &rarr; {{ $certificate->study_end?->format('Y-m-d') }}</dd>
-            </div>
-
-            <div class="item">
-                <dt>Issuing Authority</dt>
-                <dd>{{ $school['name'] }}</dd>
-            </div>
-        </dl>
-
-        <!-- Compact Attendance Metrics -->
-        <div class="metrics-strip">
-            <div class="metric-box">
-                <div class="metric-label">Course Hours</div>
-                <div class="metric-value">{{ $certificate->total_class_hours }}<span class="metric-unit">hrs</span></div>
-            </div>
-            <div class="metric-box">
-                <div class="metric-label">Attended Hours</div>
-                <div class="metric-value">{{ $certificate->total_attendance_hours }}<span class="metric-unit">hrs</span></div>
-            </div>
-            <div class="metric-box">
-                <div class="metric-label">Attendance Rate</div>
-                <div class="metric-value is-rate">{{ round((float) $certificate->attendance_rate) }}<span class="metric-unit">%</span></div>
-            </div>
-        </div>
-
-        <!-- Attestation + Seal -->
-        <div class="attestation">
-            <div class="attestation-text">
-                <strong>Official Registry Attestation:</strong>
-                Verified against the archival records of <strong>{{ $school['name'] }}</strong>. Personal contact details and date of birth are omitted for privacy.
-                <div class="attestation-meta">
-                    <span>Verified: {{ now()->format('Y-m-d') }}</span>
-                    <span>Record ID: <code>{{ $code }}</code></span>
-                </div>
-            </div>
-            <div class="seal" title="Official Seal" aria-label="Official institutional seal">
-                <svg viewBox="0 0 90 90" width="78" height="78" style="color: #D4AF5A;">
-                    <circle cx="45" cy="45" r="42" fill="#0C1F1C" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3"/>
-                    <circle cx="45" cy="45" r="37" fill="none" stroke="currentColor" stroke-width="1"/>
-                    <circle cx="45" cy="45" r="25" fill="none" stroke="currentColor" stroke-width="0.6"/>
-                    <path id="arcTop" d="M 13,45 A 32,32 0 0,1 77,45" fill="none"/>
-                    <path id="arcBot" d="M 77,45 A 32,32 0 0,1 13,45" fill="none"/>
-                    <text font-size="5" font-family="'Cinzel',serif" font-weight="800" fill="currentColor" letter-spacing="0.8"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">EXCEL EDUCATION</textPath></text>
-                    <text font-size="4.5" font-family="'Plus Jakarta Sans',sans-serif" font-weight="700" fill="currentColor" letter-spacing="0.8"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">&middot; VERIFIED &middot;</textPath></text>
-                    <text x="45" y="38" font-size="4.5" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" fill="currentColor" text-anchor="middle">REGISTRAR</text>
-                    <line x1="28" y1="41" x2="62" y2="41" stroke="currentColor" stroke-width="0.6"/>
-                    <text x="45" y="48" font-size="5.5" font-family="'Plus Jakarta Sans',sans-serif" font-weight="900" fill="currentColor" text-anchor="middle">AUTHENTIC</text>
-                    <line x1="28" y1="51" x2="62" y2="51" stroke="currentColor" stroke-width="0.6"/>
-                    <text x="45" y="57" font-size="3.5" font-family="'Plus Jakarta Sans',sans-serif" font-weight="700" fill="currentColor" text-anchor="middle">OFFICIAL SEAL</text>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Print Footer Note -->
-        <div class="print-only print-footer-note">
-            Official verification printout from the {{ $school['name'] }} Credential Registry. Verify online at: {{ url('/verify/' . $code) }}
-        </div>
-
-        <!-- Actions -->
-        <div class="actions screen-only">
-            <div class="actions-left">
-                <button type="button" onclick="window.print()" class="btn btn-primary" title="Print verification">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-                    <span>Print Verification</span>
-                </button>
-                <a href="{{ route('verify.form') }}" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <span>Verify Another</span>
-                </a>
-            </div>
-            <a href="{{ $school['website'] ?? 'https://exceleducation.com.bd' }}" target="_blank" rel="noopener" class="btn btn-ghost">
-                <span>Official Website</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
+        <div class="doc-issued-box">
+            <div class="doc-label">Issued Date</div>
+            <div class="doc-issued-date">{{ $certificate->issued_on?->format('Y-m-d') ?? '—' }}</div>
         </div>
     </div>
-</div>
+
+    <div class="doc-ledger">
+        <div class="doc-cell">
+            <div class="doc-label">Student Name / 氏名</div>
+            <div class="doc-val">{{ $certificate->student_name_en }}</div>
+            @if ($certificate->student_name_ja)
+                <span class="doc-sub">{{ $certificate->student_name_ja }}</span>
+            @endif
+        </div>
+
+        <div class="doc-cell">
+            <div class="doc-label">Course / 受講コース</div>
+            <div class="doc-val">{{ $certificate->course->name_en }}</div>
+            <span class="doc-sub">LEVEL: {{ $certificate->course->level_code }}</span>
+        </div>
+
+        <div class="doc-cell">
+            <div class="doc-label">Study Period / 就学期間</div>
+            <div class="doc-val" style="font-family: var(--font-mono); font-size: 16px;">
+                {{ $certificate->study_start?->format('Y-m-d') }} &rarr; {{ $certificate->study_end?->format('Y-m-d') }}
+            </div>
+        </div>
+
+        <div class="doc-cell">
+            <div class="doc-label">Issuing Institution</div>
+            <div class="doc-val" style="font-size: 16px;">{{ $school['name'] }}</div>
+        </div>
+    </div>
+
+    <div class="doc-metrics">
+        <div class="doc-metric">
+            <div class="doc-label">Course Hours</div>
+            <div class="doc-metric-num">{{ $certificate->total_class_hours }}<span class="doc-metric-unit">HRS</span></div>
+        </div>
+        <div class="doc-metric">
+            <div class="doc-label">Attended Hours</div>
+            <div class="doc-metric-num">{{ $certificate->total_attendance_hours }}<span class="doc-metric-unit">HRS</span></div>
+        </div>
+        <div class="doc-metric">
+            <div class="doc-label">Attendance Rate</div>
+            <div class="doc-metric-num">{{ round((float) $certificate->attendance_rate) }}<span class="doc-metric-unit">%</span></div>
+        </div>
+    </div>
+
+    <div class="doc-attest">
+        <div class="doc-attest-copy">
+            <strong>Official Registry Attestation:</strong> This record matches the immutable archival entry held by <strong>{{ $school['name'] }}</strong>. Personal contact details and date of birth are redacted for privacy.
+            <div class="doc-attest-meta">
+                <span>VERIFIED: {{ now()->format('Y-m-d') }}</span>
+                <span>RECORD ID: {{ $code }}</span>
+            </div>
+        </div>
+        <div class="bw-stamp" aria-label="Official Seal">
+            <div class="bw-stamp-top">Excel Registry</div>
+            <div class="bw-stamp-main">Authenticated</div>
+            <div class="bw-stamp-bot">Official Record</div>
+        </div>
+    </div>
+
+    <div class="print-only print-note">
+        Verified via {{ $school['name'] }} Public Registry &middot; {{ url('/verify/' . $code) }}
+    </div>
+
+    <div class="doc-actions screen-only">
+        <div class="doc-actions-group">
+            <button type="button" onclick="window.print()" class="bw-btn bw-btn-solid">Print Record</button>
+            <a href="{{ route('verify.form') }}" class="bw-btn">New Lookup</a>
+        </div>
+        <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer" class="bw-btn">
+            Official Site &nearr;
+        </a>
+    </div>
+</article>
 @endsection

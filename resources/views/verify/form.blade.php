@@ -1,485 +1,315 @@
 @extends('verify.layout')
 
-@section('title', 'Verify a certificate — ' . $school['name'])
+@section('title', 'Certificate Verification')
 
 @section('styles')
     <style>
-        .verify-page {
-            width: 100%;
-            max-width: 720px;
-            margin: 12px auto 0;
-        }
-
-        .gov-header-actions .btn-outline { display: none; }
-
-        .verify-card {
-            overflow: hidden;
-            background: #0C1F1C;
-            border: 1px solid #1C3E38;
-            border-top: 4px solid #14B8A6;
-            border-radius: 20px;
-            box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
-        }
-
-        /* Emerald Academic Hero Band */
-        .verify-hero {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 32px 36px;
-            background: linear-gradient(135deg, #052622 0%, #0A4038 55%, #0F766E 100%);
-            color: #FFFFFF;
-            border-bottom: 2px solid #C9A24B;
-        }
-
-        .verify-hero-left {
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-        }
-
-        .verify-hero-icon {
+        .split-registry {
             display: grid;
-            width: 48px;
-            height: 48px;
-            flex: 0 0 48px;
-            place-items: center;
-            color: #FDE68A;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(253, 230, 138, 0.28);
-            border-radius: 12px;
+            grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.9fr);
+            border: 1px solid #000000;
+            background: #FFFFFF;
         }
 
-        .verify-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 10.5px;
-            font-weight: 700;
+        .split-left {
+            padding: 56px 48px;
+            border-right: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 44px;
+        }
+
+        .index-kicker {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #FDE68A;
-            margin-bottom: 5px;
+            color: var(--ink-3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
-        .verify-hero h1 {
+        .index-kicker .sq {
+            width: 8px;
+            height: 8px;
+            background: #000000;
+            display: inline-block;
+        }
+
+        .registry-title {
             font-family: var(--font-display);
-            margin: 0;
-            color: #FFFFFF;
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+            color: #000000;
+            margin-bottom: 18px;
         }
 
-        .verify-hero p {
-            margin: 5px 0 0;
-            color: #CBD5E1;
-            font-size: 13.5px;
+        .registry-subtitle {
+            font-size: 15px;
+            color: var(--ink-2);
+            max-width: 480px;
+            line-height: 1.6;
+        }
+
+        /* Command-Bar Form */
+        .lookup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .lookup-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+        }
+
+        .lookup-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            border: 1.5px solid #000000;
+            background: #FFFFFF;
+        }
+
+        .lookup-row.is-invalid {
+            border-style: dashed;
+        }
+
+        .lookup-input {
+            width: 100%;
+            min-height: 60px;
+            padding: 16px 20px;
+            background: transparent;
+            border: 0;
+            color: #000000;
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            outline: none;
+        }
+
+        .lookup-input::placeholder {
+            color: #999999;
+            font-weight: 400;
+        }
+
+        .lookup-submit {
+            padding: 0 28px;
+            min-height: 60px;
+            background: #000000;
+            color: #FFFFFF;
+            border: 0;
+            border-left: 1.5px solid #000000;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .lookup-submit:hover {
+            background: #262626;
+        }
+
+        .lookup-error {
+            padding: 12px 14px;
+            border: 1px solid #000000;
+            border-left: 4px solid #000000;
+            background: #F5F5F5;
+            color: #000000;
+            font-family: var(--font-mono);
+            font-size: 12px;
             line-height: 1.5;
         }
 
-        .verify-hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 9999px;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(110, 231, 183, 0.30);
-            color: #A7F3D0;
+        .lookup-hint {
+            font-family: var(--font-mono);
             font-size: 11px;
-            font-weight: 700;
+            color: var(--ink-3);
             letter-spacing: 0.04em;
-            text-transform: uppercase;
-            white-space: nowrap;
-            flex-shrink: 0;
         }
 
-        .verify-hero-badge .pulse-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #34D399;
-            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
-        }
-
-        /* Form Body */
-        .verify-content {
-            padding: 30px 34px 32px;
-        }
-
-        .verify-description {
-            margin: 0 0 22px;
-            color: #A8C4BC;
-            font-size: 14.5px;
-            line-height: 1.65;
-        }
-
-        .verify-label-row {
+        /* Right Spec Ledger */
+        .split-right {
+            background: #F7F7F7;
             display: flex;
-            align-items: center;
+            flex-direction: column;
+        }
+
+        .ledger-head {
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--line);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+            display: flex;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
         }
 
-        .verify-label {
-            color: #ECFDF8;
-            font-size: 12px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-
-        .verify-format-hint {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 600;
-            color: #9BB5AF;
-            background: #081715;
-            border: 1px solid #1C3E38;
-            border-radius: 6px;
-            padding: 2px 8px;
-        }
-
-        .verify-input-wrap {
-            position: relative;
-        }
-
-        .verify-input-wrap svg {
-            position: absolute;
-            top: 50%;
-            left: 16px;
-            color: #7FA39A;
-            transform: translateY(-50%);
-            pointer-events: none;
-            transition: color 0.15s ease;
-        }
-
-        .verify-input {
-            display: block;
-            width: 100%;
-            min-height: 54px;
-            padding: 13px 16px 13px 48px;
-            color: #ECFDF8;
-            background: #081715;
-            border: 1.5px solid #1C3E38;
-            border-radius: 10px;
-            font-family: var(--font-mono);
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-        }
-
-        .verify-input::placeholder {
-            color: #5C8077;
-            font-weight: 500;
-            letter-spacing: 0.01em;
-        }
-
-        .verify-input:hover {
-            border-color: #2A5A51;
-            background: #0A1D1A;
-        }
-
-        .verify-input:focus {
-            outline: none;
-            border-color: #14B8A6;
-            background: #0A1D1A;
-            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22);
-        }
-
-        .verify-input-wrap:focus-within svg {
-            color: #2DD4BF;
-        }
-
-        .verify-input.is-invalid {
-            border-color: #F87171;
-            background: rgba(239, 68, 68, 0.12);
-        }
-
-        .verify-error {
+        .ledger-item {
+            padding: 22px 28px;
+            border-bottom: 1px solid var(--line);
             display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-top: 12px;
-            padding: 11px 14px;
-            color: #FCA5A5;
-            background: rgba(239, 68, 68, 0.14);
-            border: 1px solid rgba(248, 113, 113, 0.35);
-            border-left: 3px solid #EF4444;
-            border-radius: 8px;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .ledger-item:last-child {
+            border-bottom: 0;
+            margin-top: auto;
+        }
+
+        .ledger-key {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+        }
+
+        .ledger-val {
+            font-family: var(--font-mono);
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
+            color: #000000;
             line-height: 1.45;
         }
 
-        .verify-error svg {
-            flex: 0 0 16px;
-            margin-top: 2px;
-        }
-
-        .verify-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-
-        .verify-button,
-        .verify-link {
+        .status-live {
             display: inline-flex;
-            min-height: 48px;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 12px 24px;
-            border: 1px solid transparent;
-            border-radius: 10px;
-            font-family: var(--font-sans);
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1.2;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .verify-button {
-            color: #FFFFFF;
-            background: linear-gradient(180deg, #0F766E 0%, #065F46 100%);
-            border-color: #065F46;
-            box-shadow: 0 6px 16px rgba(6, 95, 70, 0.24);
-        }
-
-        .verify-button:hover {
-            background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%);
-            border-color: #064E3B;
-            transform: translateY(-1px);
-            box-shadow: 0 8px 20px rgba(6, 78, 59, 0.30);
-        }
-
-        .verify-button:active {
-            transform: translateY(0);
-        }
-
-        .verify-link {
-            color: #CBE5DF;
-            background: #102824;
-            border-color: #1C3E38;
-        }
-
-        .verify-link:hover {
-            color: #FFFFFF;
-            background: #163630;
-            border-color: #2A5A51;
-        }
-
-        .verify-button:focus-visible,
-        .verify-link:focus-visible {
-            outline: 3px solid rgba(10, 25, 47, 0.30);
-            outline-offset: 2px;
-        }
-
-        /* Trust & Guidance Pillars */
-        .verify-pillars {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-top: 26px;
-            padding-top: 22px;
-            border-top: 1px solid #1C3E38;
-        }
-
-        .verify-pillar {
-            padding: 15px;
-            background: #081715;
-            border: 1px solid #1C3E38;
-            border-radius: 12px;
-            transition: transform 0.15s ease, border-color 0.15s ease;
-        }
-
-        .verify-pillar:hover {
-            transform: translateY(-2px);
-            border-color: #2A5A51;
-        }
-
-        .verify-pillar-head {
-            display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 6px;
-            color: #ECFDF8;
-            font-size: 12.5px;
-            font-weight: 700;
         }
 
-        .verify-pillar-head svg {
-            width: 15px;
-            height: 15px;
-            color: #D4AF5A;
-            flex-shrink: 0;
+        .status-live::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: #000000;
+            display: inline-block;
         }
 
-        .verify-pillar p {
-            margin: 0;
-            color: #84A79E;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        @media (max-width: 680px) {
-            .verify-page { margin-top: 4px; }
-            .verify-hero {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 22px 20px;
-                gap: 14px;
+        @media (max-width: 860px) {
+            .split-registry {
+                grid-template-columns: 1fr;
             }
-            .verify-hero h1 { font-size: 19px; }
-            .verify-content { padding: 22px 20px 24px; }
-            .verify-input { min-height: 48px; font-size: 15px; }
-            .verify-actions { flex-direction: column; align-items: stretch; }
-            .verify-button, .verify-link { width: 100%; }
-            .verify-pillars { grid-template-columns: 1fr; }
+            .split-left {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+                padding: 36px 24px;
+                gap: 32px;
+            }
+            .lookup-row {
+                grid-template-columns: 1fr;
+            }
+            .lookup-submit {
+                border-left: 0;
+                border-top: 1.5px solid #000000;
+                min-height: 52px;
+            }
+            .ledger-head, .ledger-item {
+                padding: 18px 24px;
+            }
         }
     </style>
 @endsection
 
 @section('content')
-    <section class="verify-page" aria-labelledby="verify-title">
-        <div class="verify-card">
-            <div class="verify-hero">
-                <div class="verify-hero-left">
-                    <div class="verify-hero-icon" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            <path d="m9 12 2 2 4-4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="verify-eyebrow">Official Credential Verification &middot; 修了証明書 認証</div>
-                        <h1 id="verify-title">Verify a certificate</h1>
-                        <p>Authenticate Japanese language study credentials issued by {{ $school['name'] }}.</p>
-                    </div>
+    <section class="split-registry" aria-labelledby="verify-heading">
+        <div class="split-left">
+            <div>
+                <div class="index-kicker">
+                    <span class="sq" aria-hidden="true"></span>
+                    <span>[ 01 / Credential Registry &middot; 修了証明書認証 ]</span>
                 </div>
-                <div class="verify-hero-badge" aria-label="Registry online">
-                    <span class="pulse-dot" aria-hidden="true"></span>
-                    <span>Live Registry</span>
-                </div>
-            </div>
-
-            <div class="verify-content">
-                <p class="verify-description">
-                    Enter the registration number printed on the certificate to confirm its authenticity, course completion hours, and current status. You may also scan the verification QR code on the document.
+                <h1 id="verify-heading" class="registry-title">Verify<br>Certificate.</h1>
+                <p class="registry-subtitle">
+                    Enter the serial registration number printed on a certificate issued by {{ $school['name'] }}, or scan the document QR code to retrieve its live status.
                 </p>
-
-                <form method="POST" action="{{ route('verify.lookup') }}">
-                    @csrf
-                    <div class="verify-label-row">
-                        <label class="verify-label" for="certificate_no">Certificate registration number</label>
-                        <span class="verify-format-hint">Format: {{ $school['number_prefix'] ?? 'EET' }}-YYYY-000001</span>
-                    </div>
-
-                    <div class="verify-input-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M7 3h7l5 5v13H5V3h2Z" />
-                            <path d="M14 3v6h6M8 13h8M8 17h8" />
-                        </svg>
-                        <input
-                            class="verify-input @error('certificate_no') is-invalid @enderror"
-                            id="certificate_no"
-                            name="certificate_no"
-                            type="text"
-                            value="{{ old('certificate_no') }}"
-                            placeholder="e.g. {{ $school['number_prefix'] ?? 'EET' }}-2026-000001"
-                            autocomplete="off"
-                            spellcheck="false"
-                            autofocus
-                            @error('certificate_no') aria-invalid="true" aria-describedby="certificate_no_error" @enderror
-                        >
-                    </div>
-
-                    @error('certificate_no')
-                        <div class="verify-error" id="certificate_no_error" role="alert">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <circle cx="12" cy="12" r="10" />
-                                <path d="M12 8v4m0 4h.01" />
-                            </svg>
-                            <span>{{ $message }}</span>
-                        </div>
-                    @enderror
-
-                    <div class="verify-actions">
-                        <button class="verify-button" type="submit">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="11" cy="11" r="8"/>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                            </svg>
-                            <span>Verify certificate</span>
-                        </button>
-                        <a class="verify-link" href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer">
-                            <span>Visit school website</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                <polyline points="15 3 21 3 21 9"/>
-                                <line x1="10" y1="14" x2="21" y2="3"/>
-                            </svg>
-                        </a>
-                    </div>
-                </form>
-
-                <div class="verify-pillars" aria-label="Verification assurances">
-                    <div class="verify-pillar">
-                        <div class="verify-pillar-head">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                <polyline points="22 4 12 14.01 9 11.01"/>
-                            </svg>
-                            <span>Instant Registry Check</span>
-                        </div>
-                        <p>Validates against the official archival record and shows active or revoked status.</p>
-                    </div>
-
-                    <div class="verify-pillar">
-                        <div class="verify-pillar-head">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect width="5" height="5" x="3" y="3" rx="1"/>
-                                <rect width="5" height="5" x="16" y="3" rx="1"/>
-                                <rect width="5" height="5" x="3" y="16" rx="1"/>
-                                <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
-                                <path d="M21 21v.01"/>
-                                <path d="M12 7v3a2 2 0 0 1-2 2H7"/>
-                                <path d="M3 12h.01"/>
-                                <path d="M12 3h.01"/>
-                                <path d="M12 16v.01"/>
-                                <path d="M16 12h1"/>
-                                <path d="M21 12v.01"/>
-                                <path d="M12 21v-1"/>
-                            </svg>
-                            <span>QR Code &amp; Hash</span>
-                        </div>
-                        <p>Matches the printed QR code and SHA-256 PDF fingerprint for tamper detection.</p>
-                    </div>
-
-                    <div class="verify-pillar">
-                        <div class="verify-pillar-head">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                            </svg>
-                            <span>Privacy Protected</span>
-                        </div>
-                        <p>Confirms course hours and attendance without exposing private contact details or DOB.</p>
-                    </div>
-                </div>
             </div>
+
+            <form method="POST" action="{{ route('verify.lookup') }}" class="lookup-form">
+                @csrf
+                <label class="lookup-label" for="certificate_no">Registration Number</label>
+                <div class="lookup-row @error('certificate_no') is-invalid @enderror">
+                    <input
+                        class="lookup-input"
+                        id="certificate_no"
+                        name="certificate_no"
+                        type="text"
+                        value="{{ old('certificate_no') }}"
+                        placeholder="{{ $school['number_prefix'] ?? 'EET' }}-2026-000001"
+                        autocomplete="off"
+                        spellcheck="false"
+                        autofocus
+                        @error('certificate_no') aria-invalid="true" aria-describedby="certificate_no_error" @enderror
+                    >
+                    <button type="submit" class="lookup-submit">Verify &rarr;</button>
+                </div>
+
+                @error('certificate_no')
+                    <div class="lookup-error" id="certificate_no_error" role="alert">
+                        [ ERROR ] {{ $message }}
+                    </div>
+                @enderror
+
+                <div class="lookup-hint">
+                    FORMAT: {{ $school['number_prefix'] ?? 'EET' }}-YYYY-NNNNNN &middot; CASE-INSENSITIVE
+                </div>
+            </form>
         </div>
+
+        <aside class="split-right" aria-label="Registry specifications">
+            <div class="ledger-head">
+                <span>Ledger Specs</span>
+                <span>IDX // 06</span>
+            </div>
+
+            <div class="ledger-item">
+                <span class="ledger-key">01 &middot; System Status</span>
+                <span class="ledger-val status-live">ONLINE / ACCEPTING QUERIES</span>
+            </div>
+
+            <div class="ledger-item">
+                <span class="ledger-key">02 &middot; Serial Prefix</span>
+                <span class="ledger-val">{{ $school['number_prefix'] ?? 'EET' }}-YYYY-000001</span>
+            </div>
+
+            <div class="ledger-item">
+                <span class="ledger-key">03 &middot; Integrity Method</span>
+                <span class="ledger-val">ULID QR CODE + SHA-256 PDF HASH</span>
+            </div>
+
+            <div class="ledger-item">
+                <span class="ledger-key">04 &middot; Data Privacy</span>
+                <span class="ledger-val">DOB, PHONE &amp; EMAIL REDACTED</span>
+            </div>
+
+            <div class="ledger-item">
+                <span class="ledger-key">05 &middot; Issuing Institution</span>
+                <span class="ledger-val">{{ $school['name'] }}</span>
+            </div>
+
+            <div class="ledger-item">
+                <span class="ledger-key">06 &middot; Campus Address</span>
+                <span class="ledger-val" style="color: var(--ink-2); font-size: 12px;">{{ $school['address'] }}</span>
+            </div>
+        </aside>
     </section>
 @endsection

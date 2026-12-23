@@ -4,437 +4,393 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>@yield('title', 'Certificate Verification') — {{ $school['name'] }}</title>
+    <title>@yield('title', 'Verification Registry') — {{ $school['name'] }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            color-scheme: dark;
-            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-            --font-serif: 'Cinzel', 'Times New Roman', Georgia, serif;
-            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-            --color-gov-navy: #ECFDF8;
-            --color-gov-navy-light: #FFFFFF;
-            --color-gov-slate: #B7D2CB;
-            --color-gov-muted: #84A79E;
-            --color-gov-border: #1C3E38;
-            --color-gov-card: #0C1F1C;
-            --color-gov-bg: #061311;
-
-            --color-verified-forest: #6EE7B7;
-            --color-verified-emerald: #10B981;
-            --color-verified-bg: rgba(16, 185, 129, 0.16);
-            --color-verified-border: rgba(52, 211, 153, 0.35);
-
-            --color-gold-deep: #F2D897;
-            --color-gold-accent: #D4AF5A;
-            --color-gold-bg: rgba(212, 175, 90, 0.14);
-            --color-gold-border: rgba(212, 175, 90, 0.35);
-
-            --color-revoked-crimson: #FCA5A5;
-            --color-revoked-bg: rgba(239, 68, 68, 0.16);
-            --color-revoked-border: rgba(248, 113, 113, 0.35);
-            
-            --radius-sm: 6px;
-            --radius-md: 10px;
-            --radius-lg: 16px;
-            --shadow-subtle: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-            --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-            --shadow-elevated: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+            color-scheme: light;
+            --bg: #FFFFFF;
+            --surface: #F7F7F7;
+            --surface-2: #EFEFEF;
+            --line: #E0E0E0;
+            --line-strong: #000000;
+            --ink: #000000;
+            --ink-2: #404040;
+            --ink-3: #666666;
+            --font-display: 'Space Grotesk', 'Inter', sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-        body {
+        html, body {
+            background: var(--bg);
+            color: var(--ink);
             font-family: var(--font-sans);
-            background-color: var(--color-gov-bg);
-            background-image:
-                radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.14) 0%, transparent 46%),
-                radial-gradient(circle at 85% 4%, rgba(212, 175, 90, 0.11) 0%, transparent 42%),
-                radial-gradient(rgba(236, 253, 248, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 24px 24px;
-            color: var(--color-gov-navy);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            line-height: 1.5;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* ========== Institutional Top Navigation Header ========== */
-        .gov-header {
-            background: rgba(6, 19, 17, 0.9);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--color-gov-border);
-            border-top: 3px solid var(--color-gold-accent);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        body {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        ::selection {
+            background: #000000;
+            color: #FFFFFF;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ===== Top Monochrome Masthead Bar ===== */
+        .bw-header {
+            border-bottom: 1px solid var(--line);
+            background: #FFFFFF;
             position: sticky;
             top: 0;
             z-index: 100;
         }
-        .gov-header-inner {
-            max-width: 1040px;
+
+        .bw-header-inner {
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 12px 24px;
+            padding: 0 28px;
+            height: 68px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 20px;
         }
-        .gov-brand {
+
+        .bw-brand {
             display: flex;
             align-items: center;
             gap: 14px;
-            text-decoration: none;
-            color: inherit;
+            min-width: 0;
         }
-        .gov-logo-frame {
-            width: 52px;
-            height: 52px;
+
+        .bw-logo {
+            width: 44px;
+            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 1px solid var(--line);
             background: #FFFFFF;
-            border: 1px solid var(--color-gov-border);
-            border-radius: var(--radius-md);
             padding: 2px;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(7, 33, 30, 0.08);
         }
-        .gov-logo-frame img { width: 100%; height: 100%; object-fit: contain; }
-        .gov-brand-text { display: flex; flex-direction: column; }
-        .gov-brand-title {
+
+        .bw-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .bw-brand-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .bw-brand-name {
             font-family: var(--font-display);
-            font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--color-gov-navy); line-height: 1.2;
-        }
-        .gov-brand-subtitle {
-            font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-gold-accent);
-            margin-top: 2px; display: flex; align-items: center; gap: 6px;
-        }
-        .gov-brand-subtitle span.dot { width: 4px; height: 4px; background: var(--color-gold-accent); border-radius: 50%; display: inline-block; }
-        .gov-header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .gov-nav-btn {
-            display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; font-size: 13px; font-weight: 600;
-            border-radius: var(--radius-sm); text-decoration: none; transition: all 0.15s ease; white-space: nowrap;
-        }
-        .gov-nav-btn.btn-outline { color: #CBE5DF; background: #0C1F1C; border: 1px solid var(--color-gov-border); }
-        .gov-nav-btn.btn-outline:hover { background: #13302B; color: #FFFFFF; border-color: #2A5A51; }
-        .gov-nav-btn.btn-primary { background: linear-gradient(180deg, #0F766E 0%, #065F46 100%); color: #FFFFFF; border: 1px solid #14B8A6; }
-        .gov-nav-btn.btn-primary:hover { background: linear-gradient(180deg, #14B8A6 0%, #0F766E 100%); border-color: #2DD4BF; }
-
-        /* ========== Main Content Area ========== */
-        .gov-main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 32px 18px 48px; width: 100%; }
-        .gov-container { width: 100%; max-width: 820px; }
-
-        .gov-footer { width: 100%; max-width: 820px; margin: 24px auto 0; color: var(--color-gov-muted); }
-        .gov-footer-inner { padding-top: 20px; border-top: 1px solid var(--color-gov-border); }
-        .gov-footer-notice { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px; background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid var(--color-gov-border); border-radius: var(--radius-md); font-size: 12.5px; line-height: 1.6; }
-        .gov-footer-notice svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--color-gold-accent); }
-        .gov-footer-notice strong { color: var(--color-gov-navy); }
-        .gov-footer-notice a { color: #1D4F7A; font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s ease; }
-        .gov-footer-notice a:hover { border-color: #1D4F7A; }
-        .gov-footer-legal { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 4px 4px; font-size: 11.5px; line-height: 1.5; color: var(--color-gov-muted); }
-        .gov-footer-legal strong { color: var(--color-gov-slate); font-weight: 700; }
-        .gov-footer-links { display: flex; align-items: center; gap: 16px; }
-        .gov-footer-links a { color: var(--color-gov-muted); text-decoration: none; font-weight: 500; transition: color 0.15s ease; }
-        .gov-footer-links a:hover { color: var(--color-gov-navy); }
-        .gov-footer-divider { width: 1px; height: 16px; background: var(--color-gov-border); }
-        .toast-copied { position: fixed; right: 20px; bottom: 20px; z-index: 200; padding: 10px 14px; color: #FFFFFF; background: #17385B; border-radius: 7px; box-shadow: 0 4px 14px rgba(15, 23, 42, .18); font-size: 13px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease, visibility .18s ease; }
-        .toast-copied.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
-
-        /* ========== Verification Card ========== */
-        .credential-card {
-            background: var(--color-gov-card);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--color-gov-border);
-            box-shadow: var(--shadow-card);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink);
+            line-height: 1.2;
+            white-space: nowrap;
             overflow: hidden;
-            position: relative;
+            text-overflow: ellipsis;
         }
 
-        /* ========== Verification Status Bar ========== */
-        .status-banner {
-            padding: 20px 24px;
+        .bw-brand-tag {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+            margin-top: 2px;
+        }
+
+        .bw-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .bw-nav-link {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 9px 14px;
+            border: 1px solid transparent;
+            color: var(--ink-2);
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .bw-nav-link:hover {
+            color: #000000;
+            border-color: #000000;
+        }
+
+        .bw-nav-link.is-solid {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: #000000;
+        }
+
+        .bw-nav-link.is-solid:hover {
+            background: #262626;
+            border-color: #262626;
+        }
+
+        /* ===== Main Stage ===== */
+        .bw-main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 28px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bw-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 52px 0 60px;
+        }
+
+        /* ===== Shared Buttons ===== */
+        .bw-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 22px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 1px solid var(--line-strong);
+            background: transparent;
+            color: var(--ink);
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .bw-btn:hover {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: #000000;
+        }
+
+        .bw-btn-solid {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: #000000;
+        }
+
+        .bw-btn-solid:hover {
+            background: #262626;
+            border-color: #262626;
+            color: #FFFFFF;
+        }
+
+        .bw-copy-btn {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            background: transparent;
+            color: var(--ink-2);
+            border: 1px solid var(--line-strong);
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .bw-copy-btn:hover {
+            background: #000000;
+            color: #FFFFFF;
+            border-color: #000000;
+        }
+
+        /* ===== Minimal Footer Ledger ===== */
+        .bw-footer {
+            border-top: 1px solid var(--line);
+            padding: 22px 0 32px;
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            gap: 16px;
-            border-bottom: 1px solid var(--color-gov-border);
-            position: relative;
-        }
-        .status-banner.is-valid { background: linear-gradient(135deg, #064E3B 0%, #065F46 60%, #047857 100%); color: #FFFFFF; }
-        .status-banner.is-revoked { background: linear-gradient(135deg, #7F1D1D 0%, #991B1B 60%, #B91C1C 100%); color: #FFFFFF; }
-        .status-banner.is-neutral { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #FFFFFF; }
-        .status-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.16); backdrop-filter: blur(4px); border: 1.5px solid rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .status-icon svg { width: 22px; height: 22px; }
-        .status-banner h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; margin: 0; }
-        .status-banner p { font-size: 12.5px; opacity: 0.9; margin-top: 3px; line-height: 1.4; }
-        .status-meta { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; }
-        .badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 9999px; padding: 3px 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-        .badge.active { background: var(--color-verified-bg); color: var(--color-verified-forest); border: 1px solid var(--color-verified-border); }
-        .badge.revoked { background: var(--color-revoked-bg); color: var(--color-revoked-crimson); border: 1px solid var(--color-revoked-border); }
-        .record-id { font-size: 10.5px; opacity: 0.8; font-family: var(--font-mono); }
-
-        /* ========== Card Body ========== */
-        .card-body { padding: 28px 30px 32px; position: relative; }
-
-        /* Watermark */
-        .watermark {
-            position: absolute; right: 24px; bottom: 32px; width: 180px; height: 180px;
-            opacity: 0.035; pointer-events: none; background-size: contain; background-position: center; background-repeat: no-repeat; z-index: 0;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--ink-3);
+            line-height: 1.7;
         }
 
-        /* Certificate Reference */
-        .cert-ref {
-            display: flex; align-items: center; justify-content: space-between; gap: 16px;
-            padding: 14px 18px; background: #F8FAFC; border: 1px solid var(--color-gov-border); border-radius: var(--radius-md);
-            margin-bottom: 24px; flex-wrap: wrap; position: relative; z-index: 1;
-        }
-        .cert-no-block { display: flex; flex-direction: column; gap: 4px; }
-        .cert-no-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-gov-muted); }
-        .cert-no-row { display: flex; align-items: center; gap: 8px; }
-        .cert-no-pill.mono { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--color-gov-navy); letter-spacing: 0.02em; }
-        .btn-copy { background: #112A26; border: 1px solid var(--color-gov-border); border-radius: 4px; padding: 2px 7px; font-size: 10.5px; font-weight: 600; color: #CBE5DF; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease; }
-        .btn-copy:hover { border-color: #14B8A6; color: #FFFFFF; }
-        .cert-status-row { display: flex; align-items: center; gap: 10px; }
-        .badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 9999px; padding: 3px 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-        .badge.active { background: var(--color-verified-bg); color: var(--color-verified-forest); border: 1px solid var(--color-verified-border); }
-        .badge.revoked { background: var(--color-revoked-bg); color: var(--color-revoked-crimson); border: 1px solid var(--color-revoked-border); }
-        .cert-status-row time { font-size: 11px; color: var(--color-gov-muted); font-weight: 600; }
-
-        /* Sections */
-        .section { margin-bottom: 22px; position: relative; z-index: 1; }
-        .section h2 {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-gov-navy);
-            display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 7px; border-bottom: 1.5px solid var(--color-gov-border);
-        }
-        .section-num {
-            display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 4px;
-            border-radius: 4px; background: #F1F5F9; color: var(--color-gov-navy); font-family: var(--font-serif);
-            font-weight: 700; font-size: 10.5px; letter-spacing: 0.02em; border: 1px solid var(--color-gov-border); flex-shrink: 0;
+        .bw-footer strong {
+            color: var(--ink-2);
+            font-weight: 600;
         }
 
-        /* Info Grid */
-        .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
-        .item { display: flex; flex-direction: column; gap: 3px; }
-        .item.span-2 { grid-column: span 2; }
-        .item dt { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-gov-muted); }
-        .item dd { font-size: 14px; font-weight: 600; color: var(--color-gov-navy); line-height: 1.4; }
-        .name { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--color-gov-navy); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .ja-tag { font-size: 12.5px; font-weight: 600; color: #334155; background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 6px; padding: 2px 8px; display: inline-block; }
-        .level-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 11.5px; font-weight: 700; color: #065F46; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 4px; margin-top: 3px; }
-
-        /* Attendance Table */
-        .attendance-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.5px; background: #FFFFFF; border: 1px solid var(--color-gov-border); border-radius: var(--radius-sm); overflow: hidden; }
-        .attendance-table th { background-color: #F8FAFC; color: #334155; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 9px 12px; border: 1px solid var(--color-gov-border); text-align: center; }
-        .attendance-table td { padding: 11px 12px; border: 1px solid var(--color-gov-border); text-align: center; vertical-align: middle; }
-        .attendance-table .num { font-size: 17px; font-weight: 800; font-family: var(--font-mono); color: var(--color-gov-navy); line-height: 1.2; }
-        .attendance-table .badge.done { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; border-radius: 4px; padding: 2px 8px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
-
-        /* Attestation + Seal */
-        .attestation {
-            display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
-            padding: 16px 20px; background: #F8FAFC; border: 1px solid var(--color-gov-border); border-radius: var(--radius-sm);
-            margin-top: 20px; position: relative; z-index: 1;
+        .bw-footer a:hover {
+            color: #000000;
+            text-decoration: underline;
         }
-        .attestation-text { font-size: 11.5px; color: #475569; line-height: 1.6; }
-        .attestation-text strong { color: var(--color-gov-navy); }
-        .attestation-meta { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--color-gov-border); font-size: 10.5px; color: #64748B; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-        .attestation-meta code { font-family: var(--font-mono); }
-        .seal { width: 80px; height: 80px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-        .seal svg { width: 100%; height: 100%; display: block; }
 
-        /* SHA-256 Collapsible */
-        .sha256 { margin-top: 6px; }
-        .sha256 summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; user-select: none; padding: 4px 0; }
-        .sha256 summary svg { color: var(--color-gov-muted); flex-shrink: 0; }
-        .sha256 summary::-webkit-details-marker { display: none; }
-        .sha256-box { background: #F8FAFC; border: 1px solid var(--color-gov-border); border-radius: var(--radius-sm); padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
-        .sha256-box code { font-family: var(--font-mono); font-size: 11px; color: #475569; word-break: break-all; line-height: 1.4; flex: 1; }
-        .sha256 .btn-copy { background: #fff; border: 1px solid var(--color-gov-border); border-radius: 4px; padding: 2px 7px; font-size: 10.5px; font-weight: 600; color: var(--color-gov-slate); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease; }
-        .sha256 .btn-copy:hover { border-color: #94A3B8; color: var(--color-gov-navy); }
+        .bw-footer-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
 
-        /* Privacy Notice */
-        .privacy-notice { display: flex; align-items: flex-start; gap: 10px; background: #F8FAFC; border: 1px solid var(--color-gov-border); border-radius: var(--radius-sm); padding: 9px 13px; margin-top: 16px; font-size: 11px; color: #64748B; line-height: 1.45; }
-        .privacy-notice svg { color: var(--color-gold-accent); flex-shrink: 0; margin-top: 1px; }
+        /* ===== Toast ===== */
+        .bw-toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 200;
+            padding: 12px 16px;
+            background: #000000;
+            color: #FFFFFF;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.18s ease;
+        }
 
-        /* Actions */
-        .actions { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--color-gov-border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; font-size: 13px; font-weight: 700; border-radius: var(--radius-sm); text-decoration: none; cursor: pointer; transition: all 0.15s ease; white-space: nowrap; border: none; }
-        .btn svg { width: 13px; height: 13px; }
-        .btn-web { background: var(--color-gov-navy); color: #fff; border: 1px solid var(--color-gov-navy); box-shadow: 0 2px 6px rgba(10,25,47,0.18); }
-        .btn-web:hover { background: var(--color-gov-navy-light); border-color: var(--color-gov-navy-light); transform: translateY(-1px); }
-        .btn-print { background: #fff; color: var(--color-gov-navy); border: 1px solid var(--color-gov-border); }
-        .btn-print:hover { background: #F8FAFC; border-color: #CBD5E1; }
-        .btn-verify { background: transparent; color: var(--color-gov-slate); border: 1px solid transparent; }
-        .btn-verify:hover { background: #F1F5F9; color: var(--color-gov-navy); }
+        .bw-toast.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
 
-        /* Cert Ref */
-        .cert-ref { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; background: #F8FAFC; border: 1px solid var(--color-gov-border); border-radius: var(--radius-md); margin-bottom: 24px; flex-wrap: wrap; position: relative; z-index: 1; }
-        .cert-no-block { display: flex; flex-direction: column; gap: 4px; }
-        .cert-no-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-gov-muted); }
-        .cert-no-row { display: flex; align-items: center; gap: 8px; }
-        .cert-no-pill.mono { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--color-gov-navy); letter-spacing: 0.02em; }
-        .cert-status-row { display: flex; align-items: center; gap: 10px; }
-        .badge.active { background: var(--color-verified-bg); color: var(--color-verified-forest); border: 1px solid var(--color-verified-border); }
-        .badge.revoked { background: var(--color-revoked-bg); color: var(--color-revoked-crimson); border: 1px solid var(--color-revoked-border); }
-        .cert-status-row time { font-size: 11px; color: var(--color-gov-muted); font-weight: 600; }
-
-        /* Watermark */
-        .watermark { position: absolute; right: 24px; bottom: 32px; width: 180px; height: 180px; opacity: 0.035; pointer-events: none; background-size: contain; background-position: center; background-repeat: no-repeat; z-index: 0; }
-
-        /* Card Body */
-        .card-body { padding: 28px 30px 32px; position: relative; }
-
-        /* Print Header */
-        .print-header { display: flex; align-items: center; gap: 14px; padding-bottom: 8px; border-bottom: 2px solid #07211E; margin-bottom: 12px; }
-        .print-logo-wrap { width: 48px; height: 48px; flex-shrink: 0; }
-        .print-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
-        .print-header-titles h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 800; color: #07211E; margin: 0; line-height: 1.15; letter-spacing: 0.02em; }
-        .print-subhead { font-size: 10px; font-weight: 800; color: #B45309; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
-        .print-meta { font-size: 8.5px; color: #475569; margin-top: 2px; line-height: 1.35; }
-
-        /* Print Record */
-        .print-record { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 4px; margin-bottom: 14px; font-size: 9.5px; }
-        .rec-no { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; color: #07211E; }
-        .rec-status { font-weight: 800; color: #065F46; background: #ECFDF5; border: 1px solid #A7F3D0; padding: 2px 8px; border-radius: 3px; font-size: 9px; letter-spacing: 0.03em; }
-        .rec-meta { color: #475569; font-size: 8.5px; font-weight: 600; }
-
-        /* Print Only / Screen Only */
         .print-only { display: none !important; }
-        .screen-only { display: block; }
+
+        @media (max-width: 760px) {
+            .bw-header-inner {
+                padding: 12px 16px;
+                height: auto;
+                flex-wrap: wrap;
+            }
+            .bw-main {
+                padding: 0 16px;
+            }
+            .bw-stage {
+                padding: 32px 0 40px;
+            }
+            .bw-nav {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            .bw-footer {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
 
         @media print {
             @page {
                 size: A4 portrait;
                 margin: 14mm;
             }
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-                box-sizing: border-box !important;
-            }
-            html, body {
-                background: #FFFFFF !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
-            .gov-header, .gov-footer, .actions, .btn-copy, #toast-copied, .gov-nav-btn {
-                display: none !important;
-            }
             html, body {
                 color-scheme: light !important;
                 background: #FFFFFF !important;
-                color: #07211E !important;
+                color: #000000 !important;
             }
-            .gov-main {
+            .bw-header, .bw-footer, .bw-toast, .screen-only, .bw-copy-btn {
+                display: none !important;
+            }
+            .bw-main, .bw-stage {
+                max-width: 100% !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                width: 100% !important;
             }
-            .gov-container {
-                max-width: 100% !important;
-                width: 100% !important;
-                padding: 0 !important;
+            .print-only {
+                display: block !important;
             }
-            .credential-card {
-                box-shadow: none !important;
-                border: 1px solid #CBD5E1 !important;
-                border-radius: 12px !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .gov-header-inner { padding: 10px 14px; flex-wrap: wrap; gap: 10px; }
-            .gov-logo-frame { width: 42px; height: 42px; }
-            .gov-brand-title { font-size: 13.5px; }
-            .gov-brand-subtitle { font-size: 9.5px; }
-            .gov-header-actions { width: 100%; justify-content: flex-end; }
-            .gov-nav-btn { padding: 6px 12px; font-size: 12px; }
-            .gov-footer { margin-top: 14px; }
-            .gov-footer-notice { grid-template-columns: 17px minmax(0, 1fr); gap: 9px; padding: 11px 12px; font-size: 12px; line-height: 1.5; }
-            .gov-footer-legal { padding: 12px 2px 0; font-size: 11px; line-height: 1.55; flex-direction: column; align-items: flex-start; gap: 8px; }
-            .status-banner { padding: 18px 18px; flex-direction: column; align-items: flex-start; }
-            .status-meta { text-align: left; margin-top: 8px; width: 100%; flex-direction: row; flex-wrap: wrap; }
-            .card-body { padding: 22px 18px; }
-            .info-grid { grid-template-columns: 1fr; }
-            .item.span-2 { grid-column: auto; }
-            .cert-ref { flex-direction: column; align-items: flex-start; }
-            .attestation { grid-template-columns: 1fr; text-align: center; }
-            .seal { margin: 0 auto; }
-            .actions { flex-direction: column; align-items: stretch; }
-            .btn { width: 100%; justify-content: center; }
         }
     </style>
     @yield('styles')
 </head>
 <body>
-    <!-- Institutional Top Navigation Header -->
-    <header class="gov-header">
-        <div class="gov-header-inner">
-            <a href="{{ route('verify.form') }}" class="gov-brand" title="{{ $school['name'] }}">
-                <div class="gov-logo-frame">
+    <header class="bw-header">
+        <div class="bw-header-inner">
+            <a href="{{ route('verify.form') }}" class="bw-brand">
+                <span class="bw-logo">
                     <img src="{{ asset($school['images']['logo']) }}" alt="{{ $school['name'] }}">
-                </div>
-                <div class="gov-brand-text">
-                    <span class="gov-brand-title">{{ $school['name'] }}</span>
-                    <span class="gov-brand-subtitle">
-                        Official Credential Registry
-                    </span>
-                </div>
+                </span>
+                <span class="bw-brand-text">
+                    <span class="bw-brand-name">{{ $school['name'] }}</span>
+                    <span class="bw-brand-tag">Registry // Public Index</span>
+                </span>
             </a>
 
-            <div class="gov-header-actions">
-                <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}"
-                   target="_blank" rel="noopener noreferrer" class="gov-nav-btn btn-primary" title="Visit the official school website">
-                    <span>Visit Website</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                        <polyline points="15 3 21 3 21 9"/>
-                        <line x1="10" y1="14" x2="21" y2="3"/>
-                    </svg>
+            <nav class="bw-nav" aria-label="Primary navigation">
+                <a href="{{ route('verify.form') }}" class="bw-nav-link">Verify</a>
+                <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer" class="bw-nav-link is-solid">
+                    Website &nearr;
                 </a>
-
-                <a href="{{ route('verify.form') }}" class="gov-nav-btn btn-outline" title="Verify another credential">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"/>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    </svg>
-                    <span>Search Registry</span>
-                </a>
-            </div>
+            </nav>
         </div>
     </header>
 
-    <!-- Main Content Area -->
-    <main class="gov-main">
-        <div class="gov-container">
+    <main class="bw-main">
+        <div class="bw-stage">
             @yield('content')
         </div>
 
-        <!-- Institutional Footer -->
-        <footer class="gov-footer" style="max-width: 720px; margin-top: 18px;">
-            <div class="gov-footer-legal" style="padding: 14px 4px 4px; border-top: 1px solid var(--color-gov-border);">
-                <div>
-                    <strong>{{ $school['name'] }}</strong> &middot; {{ $school['address'] }}<br>
-                    Registrar: <a href="mailto:{{ $school['email'] }}" style="color: var(--color-gov-slate); text-decoration: none; font-weight: 600;">{{ $school['email'] }}</a> &middot; {{ $school['phone'] }}
-                </div>
-                <div class="gov-footer-links">
-                    <a href="{{ $school['website'] ?? 'https://exceleducation.com.bd' }}" target="_blank" rel="noopener noreferrer">Website</a>
-                    <a href="{{ route('verify.form') }}">Verify Another</a>
-                </div>
+        <footer class="bw-footer">
+            <div>
+                <strong>{{ $school['name'] }}</strong><br>
+                {{ $school['address'] }}<br>
+                <a href="mailto:{{ $school['email'] }}">{{ $school['email'] }}</a> &middot; {{ $school['phone'] }}
+            </div>
+            <div class="bw-footer-links">
+                <a href="{{ route('verify.form') }}">New Lookup</a>
+                <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer">Official Site &nearr;</a>
+                <a href="{{ route('login') }}">Staff</a>
             </div>
         </footer>
     </main>
 
-    <div id="toast-copied" class="toast-copied">Copied to clipboard</div>
+    <div id="bw-toast" class="bw-toast">Copied</div>
 
     <script>
         function copyText(text, label) {
@@ -451,11 +407,11 @@
                 document.execCommand('copy');
                 document.body.removeChild(input);
             }
-            const toast = document.getElementById('toast-copied');
+            const toast = document.getElementById('bw-toast');
             if (toast) {
-                toast.textContent = (label || 'Copied') + ' copied to clipboard';
+                toast.textContent = (label || 'Value') + ' copied';
                 toast.classList.add('is-visible');
-                setTimeout(() => toast.classList.remove('is-visible'), 2200);
+                setTimeout(() => toast.classList.remove('is-visible'), 2000);
             }
         }
     </script>

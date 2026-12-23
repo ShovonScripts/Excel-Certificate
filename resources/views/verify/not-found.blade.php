@@ -1,104 +1,118 @@
 @extends('verify.layout')
 
-@section('title', 'Record Not Found — ' . $school['name'])
+@section('title', 'NOT FOUND — ' . $school['name'])
 
 @section('styles')
     <style>
-        .not-found-card {
-            max-width: 720px;
+        .nf-frame {
+            border: 1.5px solid #000000;
+            background: #FFFFFF;
+            max-width: 760px;
             margin: 0 auto;
-            border-top: 3px solid #64748B;
         }
-        .not-found-card .status-banner {
-            background: linear-gradient(135deg, #07211E 0%, #0D332E 100%);
-            color: #FFFFFF;
-            padding: 24px 30px;
+
+        .nf-top {
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--line);
+            background: #F7F7F7;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-2);
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 16px;
         }
-        .not-found-card .status-left { display: flex; align-items: center; gap: 14px; }
-        .not-found-card .status-icon {
-            width: 44px; height: 44px; border-radius: 50%;
-            background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.28);
-            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+
+        .nf-body {
+            padding: 48px 32px;
         }
-        .not-found-card .status-banner h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 3px; }
-        .not-found-card .status-banner p { font-size: 13px; opacity: 0.88; margin: 0; }
-        .not-found-card .status-pill {
-            display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
-            font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+
+        .nf-code {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--ink-3);
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
         }
-        .not-found-card .card-body { padding: 28px 30px; }
-        .not-found-card .query-box {
-            padding: 14px 18px; background: #081715; border: 1px solid #1C3E38; border-radius: 10px;
-            margin-bottom: 18px; font-size: 13.5px; color: #A8C4BC; line-height: 1.6;
+
+        .nf-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            color: #000000;
+            line-height: 1.05;
+            margin-bottom: 18px;
         }
-        .not-found-card .query-box code {
-            font-family: var(--font-mono); font-weight: 700; color: #5EEAD4;
-            background: #112A26; border: 1px solid #1C3E38; border-radius: 5px; padding: 2px 7px;
+
+        .nf-query {
+            display: inline-block;
+            padding: 10px 16px;
+            border: 1px solid #000000;
+            background: #F7F7F7;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: #000000;
+            margin-bottom: 24px;
+            word-break: break-all;
         }
-        .not-found-card .tips {
-            margin: 0 0 4px 18px; color: #84A79E; font-size: 13px; line-height: 1.65;
+
+        .nf-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-3);
         }
-        .not-found-card .actions {
-            margin-top: 22px; padding-top: 18px; border-top: 1px solid #1C3E38;
-            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+
+        .nf-list li::before {
+            content: "— ";
+            color: var(--ink-2);
         }
-        .not-found-card .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px;
-            font-size: 13px; font-weight: 700; border-radius: 8px; text-decoration: none; cursor: pointer;
-            transition: all 0.15s ease; border: 1px solid transparent;
+
+        .nf-actions {
+            padding: 20px 32px;
+            border-top: 1px solid var(--line);
+            background: #F7F7F7;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
         }
-        .not-found-card .btn svg { width: 14px; height: 14px; }
-        .not-found-card .btn-primary { background: linear-gradient(180deg, #0F766E 0%, #065F46 100%); color: #FFFFFF; }
-        .not-found-card .btn-primary:hover { background: linear-gradient(180deg, #0D5D56 0%, #064E3B 100%); }
-        .not-found-card .btn-ghost { background: transparent; color: #9BB5AF; }
-        .not-found-card .btn-ghost:hover { background: #112A26; color: #ECFDF8; }
+
+        @media (max-width: 680px) {
+            .nf-top, .nf-body, .nf-actions { padding: 20px; }
+            .bw-btn { width: 100%; }
+        }
     </style>
 @endsection
 
 @section('content')
-<div class="credential-card not-found-card">
-    <div class="status-banner">
-        <div class="status-left">
-            <div class="status-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-                    <line x1="12" y1="17" x2="12.01" y2="17"/>
-                </svg>
-            </div>
-            <div>
-                <h1>Record Not Found</h1>
-                <p>No issued certificate matches this code in {{ $school['name'] }} records.</p>
-            </div>
-        </div>
-        <span class="status-pill">Unverified</span>
+<article class="nf-frame">
+    <div class="nf-top">
+        <span>Query Result</span>
+        <span>HTTP 404 // UNVERIFIED</span>
     </div>
 
-    <div class="card-body">
-        <div class="query-box">
-            The verification code <code>{{ $code ?? '' }}</code> does not match any issued certificate in our registry.
-        </div>
+    <div class="nf-body">
+        <div class="nf-code">[ NO MATCHING ENTRY ]</div>
+        <h1 class="nf-title">Record Not Found.</h1>
+        <div class="nf-query">{{ $code ?? '—' }}</div>
 
-        <ul class="tips">
-            <li>Verify that the Certificate Number or QR code URL was entered without missing characters.</li>
-            <li>Unissued draft certificates do not appear in the public registry.</li>
+        <ul class="nf-list">
+            <li>Confirm the serial number or QR code URL contains no typos.</li>
+            <li>Unissued draft certificates are excluded from the public registry.</li>
         </ul>
-
-        <div class="actions">
-            <a href="{{ route('verify.form') }}" class="btn btn-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <span>Search Another Certificate</span>
-            </a>
-            <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                <span>Official Website</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-        </div>
     </div>
-</div>
+
+    <div class="nf-actions">
+        <a href="{{ route('verify.form') }}" class="bw-btn bw-btn-solid">New Lookup</a>
+        <a href="{{ $school['website'] ?? config('school.website', 'https://exceleducation.com.bd') }}" target="_blank" rel="noopener noreferrer" class="bw-btn">
+            Official Site &nearr;
+        </a>
+    </div>
+</article>
 @endsection
