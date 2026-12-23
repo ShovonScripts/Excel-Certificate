@@ -76,7 +76,7 @@
                     <dt>Certificate No.</dt>
                     <dd>
                         @if ($certificate->certificate_no)
-                            <span class="mono" style="font-size: 1rem; color: #064E3B; font-weight: 700;">{{ $certificate->certificate_no }}</span>
+                            <span class="mono" style="font-size: 1rem; color: #000000; font-weight: 700;">{{ $certificate->certificate_no }}</span>
                         @else
                             <span class="text-muted">Not assigned yet (Draft)</span>
                         @endif
@@ -84,7 +84,7 @@
 
                     <dt>Student</dt>
                     <dd>
-                        <strong style="font-size: 1rem; color: #0F172A;">{{ $certificate->student_name_en }}</strong>
+                        <strong style="font-size: 1rem; color: #000000;">{{ $certificate->student_name_en }}</strong>
                         @if ($certificate->student_name_ja)
                             <div class="text-muted" style="font-size: 0.85rem;">{{ $certificate->student_name_ja }}</div>
                         @endif
@@ -141,7 +141,7 @@
                 @if ($certificate->verification_code)
                     <dl class="detail-grid">
                         <dt>Verification Code</dt>
-                        <dd><span class="mono" style="font-weight: 700; color: #0F172A;">{{ $certificate->verification_code }}</span></dd>
+                        <dd><span class="mono" style="font-weight: 700; color: #000000;">{{ $certificate->verification_code }}</span></dd>
 
                         <dt>Public URL</dt>
                         <dd>
@@ -173,7 +173,7 @@
         <div class="card-head">
             <div>
                 <h2>Monthly Attendance Hours</h2>
-                <p>{{ $certificate->total_class_hours }} total class hours &middot; {{ $certificate->total_attendance_hours }} attended &middot; <strong style="color: #059669;">{{ round((float) $certificate->attendance_rate) }}%</strong></p>
+                <p>{{ $certificate->total_class_hours }} total class hours &middot; {{ $certificate->total_attendance_hours }} attended &middot; <strong style="color: #000000;">{{ round((float) $certificate->attendance_rate) }}%</strong></p>
             </div>
         </div>
         @if ($certificate->attendances->isEmpty())
@@ -195,7 +195,7 @@
                     <tbody>
                     @foreach ($certificate->attendances as $attendance)
                         <tr>
-                            <td><strong style="color: #0F172A;">{{ $attendance->year }}-{{ str_pad((string) $attendance->month, 2, '0', STR_PAD_LEFT) }}</strong></td>
+                            <td><strong style="color: #000000;">{{ $attendance->year }}-{{ str_pad((string) $attendance->month, 2, '0', STR_PAD_LEFT) }}</strong></td>
                             <td class="num">{{ $attendance->class_hours }} hrs</td>
                             <td class="num">{{ $attendance->attendance_hours }} hrs</td>
                             <td class="num">

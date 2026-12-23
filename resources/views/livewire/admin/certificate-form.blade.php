@@ -714,8 +714,8 @@
                     <h3>Study Period &amp; Schedule — ব্যবহারের নির্দেশনা</h3>
                     <button type="button" class="modal-close" wire:click="closeScheduleGuide" aria-label="Close modal">&times;</button>
                 </div>
-                <div class="modal-body" style="font-size: 0.92rem; line-height: 1.7; color: #1E293B;">
-                    <p style="margin-bottom: 12px; color: #475569;">
+                <div class="modal-body" style="font-size: 0.92rem; line-height: 1.7; color: #171717;">
+                    <p style="margin-bottom: 12px; color: #404040;">
                         এই অংশে শিক্ষার্থীর ক্লাসের সময়সূচি পূরণ করলে কোর্সের মোট ঘণ্টা অনুযায়ী শেষ তারিখ এবং মাসভিত্তিক উপস্থিতি অটোমেটিক হিসাব হয়ে যাবে।
                     </p>
                     <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">

@@ -71,11 +71,11 @@
                 </div>
                 <div class="card-body">
                     @if ($course->certificates_count > 0)
-                        <div style="background: #F0FDFA; border: 1px solid #99F6E4; border-radius: var(--radius-md); padding: var(--space-4); color: #115E59; font-size: 0.8125rem;">
+                        <div style="background: #F5F5F5; border: 1px solid #D9D9D9; border-radius: 0; padding: var(--space-4); color: #000000; font-size: 0.8125rem;">
                             <strong>In Active Use:</strong> This course is currently attached to {{ $course->certificates_count }} student certificate{{ $course->certificates_count === 1 ? '' : 's' }}. To maintain cryptographic and historical integrity, it cannot be deleted while certificates reference it.
                         </div>
                     @else
-                        <div style="background: #F8FAFC; border: 1px dashed var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); color: #475569; font-size: 0.8125rem;">
+                        <div style="background: #FAFAFA; border: 1px dashed #525252; border-radius: 0; padding: var(--space-4); color: #404040; font-size: 0.8125rem;">
                             <strong>Not Yet Enrolled:</strong> No certificates have been issued under this course yet. It can be freely edited or safely removed.
                         </div>
                     @endif

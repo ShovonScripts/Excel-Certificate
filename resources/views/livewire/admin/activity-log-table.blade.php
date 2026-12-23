@@ -24,7 +24,7 @@
 
         @if ($logs->isEmpty())
             <div class="empty">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#BFBFBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
                     <path d="M3 3v5h5"/>
                     <path d="M12 7v5l4 2"/>
@@ -52,7 +52,7 @@
                                 <div class="cell-sub">{{ $log->created_at->format('Y-m-d H:i:s') }}</div>
                             </td>
                             <td>
-                                <strong style="color: #0F172A;">{{ $log->user?->name ?? 'System' }}</strong>
+                                <strong style="color: #000000;">{{ $log->user?->name ?? 'System' }}</strong>
                                 <div class="cell-sub">{{ $log->user?->email ?? '—' }}</div>
                             </td>
                             <td>
@@ -60,7 +60,7 @@
                             </td>
                             <td>
                                 @if ($log->model_type)
-                                    <div class="mono" style="font-weight: 600; color: #064E3B;">{{ class_basename($log->model_type) }}</div>
+                                    <div class="mono" style="font-weight: 600; color: #000000;">{{ class_basename($log->model_type) }}</div>
                                     @if ($log->model_id)
                                         <div class="cell-sub mono">#{{ $log->model_id }}</div>
                                     @endif

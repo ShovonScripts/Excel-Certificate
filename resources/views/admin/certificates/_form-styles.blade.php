@@ -17,7 +17,7 @@
         }
         .stepper-progress-track {
             height: 3px;
-            background: #E2E8F0;
+            background: #D9D9D9;
             border-radius: var(--radius-full);
             overflow: hidden;
             margin-bottom: 8px;
@@ -57,7 +57,7 @@
             font-family: var(--font-mono);
             font-size: 0.6875rem;
             color: var(--color-muted-foreground);
-            background: #F1F5F9;
+            background: #F2F2F2;
             padding: 1px 6px;
             border-radius: var(--radius-full);
         }
@@ -68,7 +68,7 @@
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            background: #10B981;
+            background: #000000;
             color: #FFFFFF;
             font-size: 0.625rem;
             font-weight: 800;
@@ -166,8 +166,8 @@
             gap: 4px;
             padding: 2px 10px;
             border-radius: var(--radius-full);
-            background: #EFF6FF;
-            color: #115E59;
+            background: #F5F5F5;
+            color: #000000;
             border: 1px solid #BFDBFE;
             font-size: 0.6875rem;
             font-weight: 700;
@@ -191,7 +191,7 @@
             border-color: #86EFAC;
         }
         .auto-fit-pill.is-warn {
-            background: #FEF3C7;
+            background: #F5F5F5;
             color: #B45309;
             border-color: #FDE68A;
         }
@@ -200,7 +200,7 @@
             display: flex;
             align-items: flex-start;
             gap: var(--space-4);
-            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            background: linear-gradient(135deg, #FFFBEB 0%, #F5F5F5 100%);
             border: 1px solid #FCD34D;
             border-radius: var(--radius-md);
             padding: var(--space-4);
@@ -214,7 +214,7 @@
             width: 40px;
             height: 40px;
             border-radius: var(--radius-sm);
-            background: #F59E0B;
+            background: #262626;
             color: #FFFFFF;
             flex-shrink: 0;
             box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
@@ -257,7 +257,7 @@
 
         /* ========== Weekday Selector (Friday Highlighted) ========== */
         .day-toggles-container {
-            background: #F8FAFC;
+            background: #F7F7F7;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
             padding: var(--space-3);
@@ -287,7 +287,7 @@
             padding: 8px 16px;
             font-size: 0.8125rem;
             font-weight: 600;
-            color: #334155;
+            color: #262626;
             background: #FFFFFF;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-full);
@@ -324,7 +324,7 @@
             color: #78350F;
         }
         .day-toggle.is-friday-toggle input:checked + .day-toggle-pill {
-            background: #D97706;
+            background: #262626;
             border-color: #B45309;
             color: #FFFFFF;
         }
@@ -340,7 +340,7 @@
             margin-top: 10px;
             padding: 10px 14px;
             border-radius: var(--radius-sm);
-            background: #FEF3C7;
+            background: #F5F5F5;
             border: 1px solid #FDE68A;
             color: #92400E;
             font-size: 0.8125rem;
@@ -348,7 +348,7 @@
         }
         .friday-selection-warning svg {
             flex-shrink: 0;
-            color: #D97706;
+            color: #262626;
             margin-top: 1px;
         }
         .days-selected-count {
@@ -368,7 +368,7 @@
             display: grid;
             grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
             gap: var(--space-4);
-            background: #F8FAFC;
+            background: #F7F7F7;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
             padding: var(--space-4);
@@ -431,7 +431,7 @@
         }
         .cal-weekdays .cal-fri-header {
             color: #B45309;
-            background: #FEF3C7;
+            background: #F5F5F5;
             border-radius: var(--radius-xs);
         }
         .cal-weekdays .cal-fri-header small {
@@ -449,7 +449,7 @@
             font-size: 0.75rem;
             font-weight: 600;
             font-family: var(--font-mono);
-            color: #475569;
+            color: #404040;
             background: #FFFFFF;
             border: 1px solid var(--color-border-subtle);
             border-radius: var(--radius-sm);
@@ -457,7 +457,7 @@
             transition: all var(--duration-fast) var(--ease-out);
         }
         .cal-day:hover {
-            background: #F1F5F9;
+            background: #F2F2F2;
             border-color: var(--color-accent);
         }
         .cal-day.is-empty { visibility: hidden; cursor: default; }
@@ -471,7 +471,7 @@
         .cal-day.is-class:hover { background: #DBEAFE; }
         /* Friday Weekly Holiday */
         .cal-day.is-friday-holiday {
-            background: #FEF3C7;
+            background: #F5F5F5;
             border-color: #FDE68A;
             color: #92400E;
         }
@@ -483,7 +483,7 @@
             color: #FFFFFF !important;
             box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
         }
-        .cal-day.is-holiday:hover { background: #DC2626; }
+        .cal-day.is-holiday:hover { background: #000000; }
         .cal-day.is-today {
             outline: 2px solid var(--color-gold);
             outline-offset: 1px;
@@ -506,7 +506,7 @@
             display: inline-block;
         }
         .legend-dot.is-class { background: var(--color-accent-subtle); border: 1px solid #BFDBFE; }
-        .legend-dot.is-friday { background: #FEF3C7; border: 1px solid #FCD34D; }
+        .legend-dot.is-friday { background: #F5F5F5; border: 1px solid #FCD34D; }
         .legend-dot.is-holiday { background: var(--color-destructive); }
         .legend-dot.is-today-dot { background: #FFFFFF; border: 2px solid var(--color-gold); }
 
@@ -574,7 +574,7 @@
 
         /* ========== Course Info Display ========== */
         .course-info {
-            background: linear-gradient(135deg, #F8FAFC, #FFFFFF);
+            background: #F7F7F7;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
             padding: var(--space-4);
@@ -632,7 +632,7 @@
         .badge-total-hours {
             display: inline-block;
             padding: 2px 8px;
-            background: #ECFDF5;
+            background: #F5F5F5;
             color: #065F46;
             border: 1px solid #A7F3D0;
             border-radius: var(--radius-xs);
@@ -642,14 +642,14 @@
 
         /* ========== 180-Hour Compliance Card & Calculated Display ========== */
         .calculated-hours-display {
-            background: #F8FAFC;
+            background: #F7F7F7;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
             padding: var(--space-4);
         }
         .target-180-compliance-card {
-            background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
-            border: 1px solid #CBD5E1;
+            background: #F7F7F7;
+            border: 1px solid #BFBFBF;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
             position: relative;
         }
@@ -682,8 +682,8 @@
             font-size: 0.72rem;
             font-weight: 700;
             border-radius: var(--radius-full);
-            background: #F1F5F9;
-            color: #475569;
+            background: #F2F2F2;
+            color: #404040;
             border: 1px solid var(--color-border);
             transition: all var(--duration-fast);
         }
@@ -693,7 +693,7 @@
             border-color: #86EFAC;
         }
         .compliance-badge.is-warn {
-            background: #FEF3C7;
+            background: #F5F5F5;
             color: #B45309;
             border-color: #FDE68A;
         }
@@ -721,14 +721,14 @@
         .compliance-bar-track {
             width: 100%;
             height: 8px;
-            background: #E2E8F0;
+            background: #D9D9D9;
             border-radius: 4px;
             overflow: hidden;
             margin-bottom: 14px;
         }
         .compliance-bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, #3B82F6, #10B981);
+            background: #000000;
             transition: width 0.35s ease, background 0.35s ease;
             border-radius: 4px;
         }
@@ -933,7 +933,7 @@
             margin: 0;
         }
         .table-total-row {
-            background: #F8FAFC;
+            background: #F7F7F7;
             font-weight: 700;
         }
         .row-rate-pill {
@@ -943,14 +943,14 @@
             font-size: 0.72rem;
             font-family: var(--font-mono);
             font-weight: 700;
-            background: #ECFDF5;
+            background: #F5F5F5;
             color: #065F46;
             border: 1px solid #A7F3D0;
         }
 
         /* ========== Pre-Submission Checklist ========== */
         .form-ready-checklist {
-            background: #F8FAFC;
+            background: #F7F7F7;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
             padding: 12px 16px;
@@ -985,8 +985,8 @@
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            background: #E2E8F0;
-            color: #94A3B8;
+            background: #D9D9D9;
+            color: #737373;
             font-size: 0.625rem;
             font-weight: 800;
             font-style: normal;
@@ -995,7 +995,7 @@
             color: var(--color-foreground);
         }
         .checklist-item.is-valid .chk-icon {
-            background: #10B981;
+            background: #000000;
             color: #FFFFFF;
         }
 
@@ -1082,7 +1082,7 @@
         .form-step:hover:not(.active) { color: #17385b; background: #f7f9fb; border-color: #b8c7d8; }
         .form-section-card {
             margin-bottom: 20px;
-            border-color: #dce4ed;
+            border-color: #D9D9D9;
             border-radius: 12px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, .035);
             scroll-margin-top: 150px;
@@ -1095,7 +1095,7 @@
         .computed-end-date { display: flex; min-height: 44px; align-items: center; padding: 9px 12px; color: #17385b; background: #f5f8fb; border: 1px solid #d8e2ec; border-radius: 7px; font-size: .94rem; font-weight: 700; }
         .computed-end-date[aria-busy="true"] { color: #526174; font-weight: 600; }
         .auto-schedule-note { color: #526174; font-size: .78rem; }
-        .target-180-compliance-card { background: #f8fafc; border-color: #dce4ed; box-shadow: none; }
+        .target-180-compliance-card { background: #F7F7F7; border-color: #D9D9D9; box-shadow: none; }
         .compliance-bar-track { height: 5px; }
         .compliance-bar-fill { background: #315b83; }
         .compliance-action-row { margin-top: 6px; padding-top: 8px; border-top: 0; }
@@ -1107,7 +1107,7 @@
             outline: 3px solid rgba(49, 91, 131, .32);
             outline-offset: 2px;
         }
-        .form-actions-bar { position: sticky; bottom: 12px; z-index: 30; margin-top: 22px; padding: 14px 16px; background: rgba(255, 255, 255, .97); border: 1px solid #dce4ed; border-radius: 12px; box-shadow: 0 5px 18px rgba(15, 23, 42, .1); }
+        .form-actions-bar { position: sticky; bottom: 12px; z-index: 30; margin-top: 22px; padding: 14px 16px; background: rgba(255, 255, 255, .97); border: 1px solid #D9D9D9; border-radius: 12px; box-shadow: 0 5px 18px rgba(15, 23, 42, .1); }
         .form-ready-checklist { border-radius: 10px; }
         .step-card-footer { margin-top: 22px; }
 
@@ -1132,7 +1132,7 @@
         #step-3 .days-field-label-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; }
         #step-3 .days-field-label-row label { margin: 0; }
         #step-3 .days-field-label-row .days-selected-count { flex: 0 0 auto; white-space: nowrap; }
-        #step-3 .day-toggles-container { padding: 8px; background: #f8fafc; }
+        #step-3 .day-toggles-container { padding: 8px; background: #F7F7F7; }
         #step-3 .day-toggles { justify-content: space-between; gap: 6px; }
         #step-3 .day-toggle-pill { justify-content: center; min-width: 86px; padding: 7px 10px; font-size: .75rem; }
         .holiday-details { margin-top: 10px; }
@@ -1143,9 +1143,9 @@
             gap: 10px;
             min-height: 40px;
             padding: 8px 12px;
-            color: #334155;
+            color: #262626;
             background: #fff;
-            border: 1px solid #dce4ed;
+            border: 1px solid #D9D9D9;
             border-radius: 8px;
             font-size: .8rem;
             font-weight: 650;
@@ -1153,7 +1153,7 @@
             list-style: none;
         }
         .holiday-details > summary::-webkit-details-marker { display: none; }
-        .holiday-details > summary svg { color: #64748b; transition: transform .15s ease; }
+        .holiday-details > summary svg { color: #595959; transition: transform .15s ease; }
         .holiday-details[open] > summary { margin-bottom: 10px; border-color: #b9c8d8; }
         .holiday-details[open] > summary svg { transform: rotate(180deg); }
         .holiday-details .holiday-layout { padding: 10px; gap: 12px; }

@@ -18,7 +18,7 @@
         <div class="stat">
             <div class="flex items-center justify-between">
                 <div class="label">Total Certificates</div>
-                <div style="width: 32px; height: 32px; border-radius: 8px; background: #ECFDF8; color: #0F766E; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 34px; height: 34px; border: 1px solid #D9D9D9; background: #F5F5F5; color: #000000; display: flex; align-items: center; justify-content: center;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="8" r="6"/>
                         <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/>
@@ -35,14 +35,14 @@
         <div class="stat">
             <div class="flex items-center justify-between">
                 <div class="label">Issued & Active</div>
-                <div style="width: 32px; height: 32px; border-radius: 8px; background: #ECFDF5; color: #10B981; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 34px; height: 34px; border: 1px solid #000000; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
                         <polyline points="22 4 12 14.01 9 11.01"/>
                     </svg>
                 </div>
             </div>
-            <div class="value" style="color: #059669;">{{ number_format($issued) }}</div>
+            <div class="value">{{ number_format($issued) }}</div>
             <div class="foot">
                 <span class="badge badge-warning" style="font-size: 0.6875rem;">{{ $drafts }} drafts</span>
                 <span>pending issue</span>
@@ -52,7 +52,7 @@
         <div class="stat">
             <div class="flex items-center justify-between">
                 <div class="label">Revoked</div>
-                <div style="width: 32px; height: 32px; border-radius: 8px; background: #FEF2F2; color: #EF4444; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 34px; height: 34px; border: 1px dashed #000000; background: #FFFFFF; color: #000000; display: flex; align-items: center; justify-content: center;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
                         <line x1="15" y1="9" x2="9" y2="15"/>
@@ -60,7 +60,7 @@
                     </svg>
                 </div>
             </div>
-            <div class="value" style="color: #DC2626;">{{ number_format($revoked) }}</div>
+            <div class="value">{{ number_format($revoked) }}</div>
             <div class="foot">
                 <span class="text-muted">Public scan shows revoked</span>
             </div>
@@ -69,7 +69,7 @@
         <div class="stat">
             <div class="flex items-center justify-between">
                 <div class="label">Public Verifications</div>
-                <div style="width: 32px; height: 32px; border-radius: 8px; background: #FEF3C7; color: #D97706; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 34px; height: 34px; border: 1px solid #D9D9D9; background: #F5F5F5; color: #000000; display: flex; align-items: center; justify-content: center;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
                         <path d="m9 12 2 2 4-4"/>
@@ -100,7 +100,7 @@
             </div>
             @if ($recentCertificates->isEmpty())
                 <div class="empty">
-                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B3B3B3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
                         <circle cx="12" cy="8" r="6"/>
                         <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/>
                     </svg>
@@ -128,7 +128,7 @@
                                     <div class="cell-sub">{{ $certificate->course?->name_en }} &middot; <span class="badge badge-muted" style="font-size: 0.65rem; padding: 1px 6px;">{{ $certificate->course?->level_code }}</span></div>
                                 </td>
                                 <td>
-                                    <strong style="color: #0F172A;">{{ $certificate->student_name_en }}</strong>
+                                    <strong style="color: #000000;">{{ $certificate->student_name_en }}</strong>
                                     @if ($certificate->student_name_ja)
                                         <div class="cell-sub">{{ $certificate->student_name_ja }}</div>
                                     @endif
@@ -160,7 +160,7 @@
             </div>
             @if ($recentLogs->isEmpty())
                 <div class="empty">
-                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B3B3B3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
                     </svg>
                     <strong>No checks recorded yet</strong>

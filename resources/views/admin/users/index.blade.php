@@ -38,7 +38,7 @@
                 @foreach ($users as $user)
                     <tr>
                         <td>
-                            <strong style="color: #0F172A;">{{ $user->name }}</strong>
+                            <strong style="color: #000000;">{{ $user->name }}</strong>
                             @if ($user->id === auth()->id())
                                 <span class="badge badge-gold" style="font-size: 0.65rem; margin-left: 6px;">Current User</span>
                             @endif

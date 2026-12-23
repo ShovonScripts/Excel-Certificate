@@ -26,7 +26,7 @@
                 <input class="input" type="search" wire:model.live.debounce.300ms="search"
                        placeholder="Search certificate #, ULID or student..."
                        style="min-width: 280px; padding-left: 36px;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none;">
                     <circle cx="11" cy="11" r="8"/>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 </svg>
@@ -37,13 +37,13 @@
         </div>
     </div>
 
-    <div wire:loading.delay class="text-muted" style="padding: 8px 24px; font-size: var(--text-xs); border-bottom: 1px solid var(--color-border-subtle); background: #F8FAFC;">
+    <div wire:loading.delay class="text-muted" style="padding: 8px 24px; font-size: var(--text-xs); border-bottom: 1px solid var(--color-border-subtle); background: #F7F7F7;">
         Updating results...
     </div>
 
     @if ($certificates->isEmpty())
         <div class="empty">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#BFBFBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
                 <circle cx="12" cy="8" r="6"/>
                 <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/>
             </svg>
@@ -78,11 +78,11 @@
                                 {{ $certificate->certificate_no ?? 'Draft #'.$certificate->id }}
                             </a>
                             @if ($certificate->verification_code)
-                                <div class="cell-sub mono" style="font-size: 0.7rem; color: #64748B;">{{ $certificate->verification_code }}</div>
+                                <div class="cell-sub mono" style="font-size: 0.7rem; color: #595959;">{{ $certificate->verification_code }}</div>
                             @endif
                         </td>
                         <td>
-                            <strong style="color: #0F172A;">{{ $certificate->student_name_en }}</strong>
+                            <strong style="color: #000000;">{{ $certificate->student_name_en }}</strong>
                             @if ($certificate->student_name_ja)
                                 <div class="cell-sub">{{ $certificate->student_name_ja }}</div>
                             @endif

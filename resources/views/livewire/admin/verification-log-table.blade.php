@@ -26,7 +26,7 @@
                 <input class="input" type="search" wire:model.live.debounce.300ms="search"
                        placeholder="Code, cert no. or IP..."
                        style="min-width: 260px; padding-left: 36px;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none;">
                     <circle cx="11" cy="11" r="8"/>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 </svg>
@@ -37,13 +37,13 @@
         </div>
     </div>
 
-    <div wire:loading.delay class="text-muted" style="padding: 8px 24px; font-size: var(--text-xs); border-bottom: 1px solid var(--color-border-subtle); background: #F8FAFC;">
+    <div wire:loading.delay class="text-muted" style="padding: 8px 24px; font-size: var(--text-xs); border-bottom: 1px solid var(--color-border-subtle); background: #F7F7F7;">
         Loading logs...
     </div>
 
     @if ($logs->isEmpty())
         <div class="empty">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#BFBFBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px;">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
             </svg>
             <strong>No verification attempts recorded</strong>
@@ -84,7 +84,7 @@
                                 {{ str_replace('_', ' ', $log->result) }}
                             </span>
                         </td>
-                        <td class="mono" style="font-size: var(--text-xs); color: #64748B;">{{ $log->ip_address ?: '—' }}</td>
+                        <td class="mono" style="font-size: var(--text-xs); color: #595959;">{{ $log->ip_address ?: '—' }}</td>
                     </tr>
                 @endforeach
                 </tbody>

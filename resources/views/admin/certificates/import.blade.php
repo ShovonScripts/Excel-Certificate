@@ -49,8 +49,8 @@
                         <tbody>
                         @foreach ($results['errors'] as $error)
                             <tr>
-                                <td class="num mono" style="font-weight: 700; color: #DC2626;">Row #{{ $error['row'] }}</td>
-                                <td style="color: #991B1B;">{{ $error['message'] }}</td>
+                                <td class="num mono" style="font-weight: 700; color: #000000;">Row #{{ $error['row'] }}</td>
+                                <td style="color: #404040;">{{ $error['message'] }}</td>
                             </tr>
                         @endforeach
                         </tbody>
@@ -114,19 +114,19 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">student_name_en</td><td class="mono">Md. Anik Rahman</td><td><strong>Required.</strong> Full name in English (Roman script).</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">student_name_ja</td><td class="mono">アニク・ラーマン</td><td><em>Optional.</em> Full name in Katakana / Kanji.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">student_date_of_birth</td><td class="mono">2004-12-09</td><td><strong>Required.</strong> Format: YYYY-MM-DD.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">student_gender</td><td class="mono">male</td><td><strong>Required.</strong> <code>male</code>, <code>female</code>, or <code>other</code>.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">student_email</td><td class="mono">anik@example.com</td><td><em>Optional.</em> Notification email.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">student_phone</td><td class="mono">+8801711111111</td><td><em>Optional.</em> Contact phone.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">course</td><td class="mono">N5</td><td>Course level code (e.g. <code>N5</code>) or course name.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">study_start / study_end / issued_on</td><td class="mono">2025-06-02</td><td>Issue date must be on or after the study end date.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">class_days</td><td class="mono">Saturday;Monday;Wednesday</td><td>Semicolon-separated English weekday names.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">hours_per_day</td><td class="mono">3</td><td>Numeric value between 1 and 12.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">national_holidays</td><td class="mono">6月9日;6月11日</td><td><em>Optional.</em> Japanese dates or YYYY-MM-DD format.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">instructors</td><td class="mono">Taro Yamada;Hanako Suzuki</td><td>Names or emails. Blank defaults to active instructors.</td></tr>
-                <tr><td class="mono" style="font-weight: 700; color: #064E3B;">YYYY-MM</td><td class="mono">2025-06 = 33</td><td>Monthly attendance hours attended by student.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">student_name_en</td><td class="mono">Md. Anik Rahman</td><td><strong>Required.</strong> Full name in English (Roman script).</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">student_name_ja</td><td class="mono">アニク・ラーマン</td><td><em>Optional.</em> Full name in Katakana / Kanji.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">student_date_of_birth</td><td class="mono">2004-12-09</td><td><strong>Required.</strong> Format: YYYY-MM-DD.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">student_gender</td><td class="mono">male</td><td><strong>Required.</strong> <code>male</code>, <code>female</code>, or <code>other</code>.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">student_email</td><td class="mono">anik@example.com</td><td><em>Optional.</em> Notification email.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">student_phone</td><td class="mono">+8801711111111</td><td><em>Optional.</em> Contact phone.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">course</td><td class="mono">N5</td><td>Course level code (e.g. <code>N5</code>) or course name.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">study_start / study_end / issued_on</td><td class="mono">2025-06-02</td><td>Issue date must be on or after the study end date.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">class_days</td><td class="mono">Saturday;Monday;Wednesday</td><td>Semicolon-separated English weekday names.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">hours_per_day</td><td class="mono">3</td><td>Numeric value between 1 and 12.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">national_holidays</td><td class="mono">6月9日;6月11日</td><td><em>Optional.</em> Japanese dates or YYYY-MM-DD format.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">instructors</td><td class="mono">Taro Yamada;Hanako Suzuki</td><td>Names or emails. Blank defaults to active instructors.</td></tr>
+                <tr><td class="mono" style="font-weight: 700; color: #000000;">YYYY-MM</td><td class="mono">2025-06 = 33</td><td>Monthly attendance hours attended by student.</td></tr>
                 </tbody>
             </table>
         </div>
